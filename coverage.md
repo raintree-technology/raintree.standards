@@ -31,6 +31,7 @@ routes exist; it does not mean that independent or qualified approval is complet
 | Public legal documents | `LEGAL-PUBLISHED-TERMS`, legal-document profile, `PRIVACY-DATA`, `FND-TRUST`, `WRITING-FUNCTIONAL` | None | Post-v1 draft; qualified legal and privacy review pending |
 | Organizational knowledge systems | `KNOWLEDGE-SYSTEMS`, company-brain profile, federated-knowledge pattern | Standards conformance audit | Post-v1 draft; knowledge, AI, data, security, privacy, product, and engineering review pending |
 | Code and dependency removal | `ENGINEERING-CODE-REMOVAL`, code-removal profile, `FND-CHANGE`, `AGENT-VERIFICATION` | Knip plus Biome/Trellis for TypeScript/JavaScript; Ruff, deptry, and contextual Vulture for Python | Post-v1 draft; engineering review pending |
+| External tool telemetry | `ENGINEERING-TOOL-TELEMETRY`, software-change profile, `PRIVACY-DATA`, `INTEGRATIONS-VENDOR` | None | Post-v1 draft; engineering, privacy, and security review pending |
 | Reliability and incidents | `OPERATIONS-RELIABILITY`, `FND-CHANGE`, reliability/incident profile | None | Authored; operations and security review pending |
 | Privacy and application security | `PRIVACY-DATA`, `SECURITY-APPLICATION` | None | Existing drafts; qualified review pending |
 | Secrets and credentials | `SECURITY-SECRETS`, secrets/Infisical profile | None; Infisical is required by the standard | Authored; qualified security and operations review pending |

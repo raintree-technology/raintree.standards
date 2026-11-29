@@ -81,6 +81,12 @@ documents:
     reviewed_on: 2026-08-17
     volatility: high
     next_review: 2026-11-17
+  - id: ENGINEERING-TOOL-TELEMETRY
+    owner: engineering
+    source_version: Next.js, Turborepo, Vercel CLI, Storybook, Prisma CLI, and Astro telemetry documentation and Claude Code environment-variable reference reviewed 2026-11-28
+    reviewed_on: 2026-11-28
+    volatility: high
+    next_review: 2027-02-28
   - id: KNOWLEDGE-SYSTEMS
     owner: knowledge
     source_version: W3C PROV-O, NIST SP 800-53 Revision 5 Update 1, NIST AI RMF 1.0, and NIST AI 600-1 reviewed 2026-08-16

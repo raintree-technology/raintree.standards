@@ -44,6 +44,8 @@ standards:
     path: engineering/code-removal.md
   - id: ENGINEERING-JS-QUALITY
     path: engineering/javascript-quality.md
+  - id: ENGINEERING-TOOL-TELEMETRY
+    path: engineering/tool-telemetry.md
   - id: KNOWLEDGE-SYSTEMS
     path: knowledge/organizational-knowledge.md
   - id: ANALYTICS-MEASUREMENT

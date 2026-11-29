@@ -91,6 +91,7 @@ choose a profile under **Task profiles**.
 * [Engineering quality](engineering/quality.md) - Architecture, canonical ownership, generated projections, testing, dependencies, review, provenance, and release readiness.
 * [Software testing and verification](engineering/testing.md) - Risk-based test layers, bounded smoke tests, deterministic execution, failure coverage, fixtures, flakes, and release evidence.
 * [Safe code removal](engineering/code-removal.md) - Knip, Ruff, deptry, contextual Vulture, analyzer canaries, bounded deletion, and final graph verification.
+* [External tool telemetry](engineering/tool-telemetry.md) - Vendor telemetry, analytics, and crash reporting off by default for tools, CI, agents, and shipped SDKs.
 * [JavaScript and TypeScript quality with Biome, Trellis, and anti-slop](engineering/javascript-quality.md) - Shared Biome, Trellis, Oxlint, and anti-slop policy for repository scope, type evidence, continuous integration, suppressions, and agent handoffs.
 * [Error messages](error-messages.md) - User-facing failure content and review criteria.
 * [Functional writing](writing/functional.md) - Clear, consistent, actionable documentation, explanations, summaries, interface text, reports, and messages.
