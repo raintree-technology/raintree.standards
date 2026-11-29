@@ -35,6 +35,7 @@ The front-matter `depends_on` list is the authoritative machine-readable route. 
 ## Conditional standards
 
 - JavaScript or TypeScript implementation → `ENGINEERING-JS-QUALITY`
+- Adding, upgrading, or configuring an external tool, CLI, CI action, agent, or SDK → `ENGINEERING-TOOL-TELEMETRY`
 - Public or browser-delivered behavior → `PROFILE-PUBLIC-WEB-PAGE`
 - User-visible feature, flow, or interface → `PROFILE-PRODUCT-FEATURE` and, when interactive, `PROFILE-UI-FEATURE`
 - Public API, SDK, CLI contract, service, job, webhook, or integration → `PROFILE-SERVICE-API`

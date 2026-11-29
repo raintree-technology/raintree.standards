@@ -12,6 +12,14 @@ This file records material changes to governed requirements, profiles, schemas, 
 
 ## Unreleased
 
+- Added draft `ENGINEERING-TOOL-TELEMETRY`. External tools, CLIs, CI, agents,
+  and shipped SDKs run with vendor telemetry, analytics, and crash reporting off
+  by default, set in shared config, and checked after upgrades. Any telemetry left
+  on needs a recorded exception. The software-change profile routes to it
+  conditionally. Rule 008 keeps company content out of AI vendor training. Update
+  checks that only announce versions count as telemetry; security updates stay on.
+  Engineering, privacy, and security review remains pending.
+
 - Added exposure tiers to `API-CONTRACTS`. Every rule stays `required` for
   public interfaces. Partner interfaces relax `API-CONTRACTS-017`, `-018`, and
   `-021` to `recommended`. First-party interfaces keep `-002` through `-005`,
