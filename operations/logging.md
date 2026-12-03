@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [engineering, platform, operations, security, privacy]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [typescript-service, typescript-client, node-service, service-change, service-operation]
 tags: [operations, logging, observability, typescript, nodejs, browser, pino]
 depends_on: [ENGINEERING-QUALITY, OPERATIONS-RELIABILITY, SECURITY-APPLICATION, PRIVACY-DATA, API-CONTRACTS]
@@ -333,7 +333,7 @@ Use a bounded synthetic canary or reconciliation record to prove end-to-end deli
 **Level:** contextual  
 **Applies when:** TypeScript runs in a browser, mobile shell, edge client, desktop client, or another user-controlled runtime and sends logs off the device.
 
-Do not assume the server Pino configuration applies in a client runtime. Pino browser output uses console methods by default and does not support Pino redaction. Construct an allowlisted event that contains no secret, credential, session value, raw URL query, form value, page content, personal data without authority, or trusted security conclusion before calling the logger or transmitter.
+Do not assume the server Pino configuration applies in a client runtime. Pino browser output uses console methods by default, and Pino releases before 10.4.0 do not apply `redact` in the browser. Construct an allowlisted event that contains no secret, credential, session value, raw URL query, form value, page content, personal data without authority, or trusted security conclusion before calling the logger or transmitter.
 
 Treat client identity, time, level, event fields, and error detail as untrusted observations. Authenticate the receiving endpoint where appropriate, authorize only event submission, enforce origin and schema checks, bound size and rate, prevent log injection and tenant selection, and apply server-side enrichment and redaction before protected storage. Define offline buffering, user choice or notice when required, transmission failure, retention, and deletion. Disable client transmission by default when it has no recorded operational or product purpose.
 

@@ -6,9 +6,9 @@ type: playbook
 status: draft
 governance_status: draft
 owners: [design, product, ai, engineering, accessibility]
-last_reviewed: 2026-09-01
-review_by: 2026-12-01
-stale_after: 2026-12-01
+last_reviewed: 2026-12-03
+review_by: 2027-03-04
+stale_after: 2027-03-04
 applies_to: [agent-design-guidance, design-md, design-skill, agent-interface-evaluation]
 tags: [playbook, design, agents, evaluation, design-system, anti-slop]
 depends_on: [DESIGN-INTERACTION, AI-AGENTS, ENGINEERING-TESTING, FND-EVIDENCE, FND-TRUST, AGENT-VERIFICATION]
@@ -27,12 +27,12 @@ sources:
     title: Teaching agents product design at Vercel
     author: organization:vercel
   - id: anthropic-agent-evals
-    resource: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    resource: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
     title: Demystifying evals for AI agents
     author: organization:anthropic
   - id: openai-model-guidance-evals
-    resource: https://developers.openai.com/api/docs/guides/latest-model
-    title: Model guidance
+    resource: https://developers.openai.com/api/docs/guides/evaluation-best-practices
+    title: Evaluation best practices
     author: organization:openai
   - id: playwright-visual-comparisons
     resource: https://playwright.dev/docs/test-snapshots
@@ -207,8 +207,8 @@ A shared instruction says to make reports “clean and executive-friendly.” Di
 - Anshu Chimala, [How to turn your AI into a world-class designer](https://www.lennysnewsletter.com/p/how-to-turn-your-ai-into-a-world), September 1, 2026. Reviewed September 1, 2026.
 - Vercel, [How our agents build on-brand pages with design.md](https://vercel.com/blog/how-our-agents-build-on-brand-pages-with-design-md). Reviewed September 1, 2026.
 - Vercel, [Teaching agents product design at Vercel](https://vercel.com/blog/teaching-agents-product-design-at-vercel). Reviewed September 1, 2026.
-- Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Reviewed September 1, 2026.
-- OpenAI, [Model guidance](https://developers.openai.com/api/docs/guides/latest-model). Reviewed September 1, 2026.
+- Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents). Reviewed September 1, 2026.
+- OpenAI, [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices). Reviewed December 3, 2026.
 - Microsoft, [Visual comparisons](https://playwright.dev/docs/test-snapshots). Reviewed September 1, 2026.
 - World Wide Web Consortium, [Evaluating Web Accessibility Overview](https://www.w3.org/WAI/test-evaluate/). Reviewed September 1, 2026.
 - GOV.UK Design System, [Contribution criteria](https://design-system.service.gov.uk/community/contribution-criteria/). Reviewed September 1, 2026.

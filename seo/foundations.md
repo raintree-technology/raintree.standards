@@ -6,9 +6,9 @@ type: standard
 status: stable
 governance_status: active
 owners: [seo, content, engineering]
-last_reviewed: 2026-09-01
-review_by: 2026-11-13
-stale_after: 2026-11-13
+last_reviewed: 2026-12-03
+review_by: 2027-02-14
+stale_after: 2027-02-14
 applies_to: [public-web-page, seo-migration, content-program]
 tags: [seo, crawling, indexing, content]
 depends_on: [FND-EVIDENCE, FND-TRUST]
@@ -87,8 +87,8 @@ sources:
     title: Marketing Skills schema markup
     author: human:corey-haines
   - id: openai-publishers-developers
-    resource: https://help.openai.com/en/articles/12627856-publishers-and-developers-faq
-    title: Publishers and Developers FAQ
+    resource: https://developers.openai.com/api/docs/bots
+    title: Overview of OpenAI Crawlers
     author: organization:openai
 ---
 
@@ -559,8 +559,8 @@ Compliant: Only curated category combinations with distinct demand and content a
 - Microsoft, [Robots meta tags and attributes that Bing supports](https://www.bing.com/webmasters/help/robots-meta-tags-and-attributes-that-bing-supports-5198d240), Bing Webmaster Tools. Reviewed August 13, 2026.
 - Internet Engineering Task Force, [RFC 7763: The `text/markdown` Media Type](https://www.rfc-editor.org/rfc/rfc7763.html), March 2016. Reviewed September 1, 2026.
 - Internet Engineering Task Force, [RFC 8288: Web Linking](https://www.rfc-editor.org/rfc/rfc8288.html), October 2017. Reviewed September 1, 2026.
-- Jeremy Howard, [The `llms.txt` file proposal](https://llmstxt.org/), version 2, modified August 10, 2026. Reviewed September 1, 2026. This is an emerging proposal, not a ratified web standard or ranking signal.
+- Jeremy Howard, [The `llms.txt` file proposal](https://llmstxt.org/), version 2.1, November 2026. Reviewed December 3, 2026. This is an emerging proposal, not a ratified web standard or ranking signal.
 - Corey Haines and contributors, Marketing Skills [`seo-audit`](https://github.com/coreyhaines31/marketingskills/blob/e55de886fe7580ec75cdb7ded5092b33f7d4ed58/skills/seo-audit/SKILL.md) version 2.0.0, [`ai-seo`](https://github.com/coreyhaines31/marketingskills/blob/e55de886fe7580ec75cdb7ded5092b33f7d4ed58/skills/ai-seo/SKILL.md) version 2.2.0, and [`schema`](https://github.com/coreyhaines31/marketingskills/blob/e55de886fe7580ec75cdb7ded5092b33f7d4ed58/skills/schema/SKILL.md) version 2.0.0, commit `e55de886`, reviewed September 1, 2026. These MIT-licensed skills are informative audit procedures; primary platform and web specifications remain authoritative.
-- OpenAI, [Publishers and Developers FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq), reviewed September 1, 2026. OpenAI documents separate search-discovery and potential-training controls; apply this source only to OpenAI clients and revalidate current identifiers and semantics before use.
+- OpenAI, [Overview of OpenAI Crawlers](https://developers.openai.com/api/docs/bots), reviewed December 3, 2026. OpenAI documents separate search-discovery and potential-training controls; apply this source only to OpenAI clients and revalidate current identifiers and semantics before use.
 
 - Auriti Labs, [GEO Optimizer](https://github.com/Auriti-Labs/geo-optimizer-skill), CLI comparison version 4.17.1. Procedure added September 8, 2026. Informative tool reference; its score is not platform evidence.

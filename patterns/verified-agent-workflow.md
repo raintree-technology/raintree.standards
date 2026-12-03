@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [ai, engineering, security, data]
-last_reviewed: 2026-08-16
-review_by: 2027-02-16
-stale_after: 2027-02-16
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [agentic-system, model-workflow, policy-bearing-system]
 tags: [agents, verification, policy, evaluation, release]
 depends_on: [FND-EVIDENCE, AI-AGENTS, API-CONTRACTS, DATA-QUALITY, ENGINEERING-QUALITY, SECURITY-APPLICATION]

@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [marketing, growth, analytics, privacy, legal]
-last_reviewed: 2026-08-13
-review_by: 2026-11-13
-stale_after: 2026-11-13
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [paid-advertising, sponsored-content, ad-creative]
 tags: [marketing, advertising, paid-media]
 depends_on: [MARKETING-LIFECYCLE, FND-EVIDENCE, FND-TRUST, PRIVACY-DATA, ANALYTICS-MEASUREMENT]

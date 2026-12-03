@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [messaging, engineering, marketing, privacy, security, operations]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [resend-integration, transactional-email, marketing-email]
 tags: [playbook, resend, email, deliverability, suppression]
 depends_on: [INTEGRATIONS-VENDOR, API-CONTRACTS, CONTENT-INTERFACE, FND-TRUST, OPERATIONS-RELIABILITY, PRIVACY-DATA, SECURITY-APPLICATION, SECURITY-SECRETS, AGENT-VERIFICATION]

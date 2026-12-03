@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [engineering]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [code-removal, dead-code-removal, dependency-cleanup]
 tags: [engineering, cleanup, dead-code, dependencies, knip, ruff, deptry, vulture]
 depends_on: [FND-EVIDENCE, FND-CHANGE, ENGINEERING-QUALITY, AGENT-VERIFICATION, ENGINEERING-JS-QUALITY]

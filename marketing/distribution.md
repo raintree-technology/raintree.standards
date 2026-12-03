@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [marketing, growth, privacy, legal]
-last_reviewed: 2026-08-13
-review_by: 2026-11-13
-stale_after: 2026-11-13
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [directory-listing, lead-magnet, referral-program, prize-promotion, distribution-program]
 tags: [marketing, distribution, referrals, acquisition]
 depends_on: [MARKETING-LIFECYCLE, FND-EVIDENCE, FND-TRUST, PRIVACY-DATA, ANALYTICS-MEASUREMENT]

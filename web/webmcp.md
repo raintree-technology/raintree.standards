@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [web, ai, engineering, security, privacy, product]
-last_reviewed: 2026-09-01
-review_by: 2026-12-01
-stale_after: 2026-12-01
+last_reviewed: 2026-12-03
+review_by: 2027-03-04
+stale_after: 2027-03-04
 applies_to: [webmcp-change, agentic-system, public-web-page, software-change]
 tags: [web, webmcp, agents, tools, security, privacy, accessibility]
 depends_on: [AI-AGENTS, WEB-QUALITY, SECURITY-APPLICATION, PRIVACY-DATA, FND-TRUST, FND-CHANGE, AGENT-VERIFICATION]
@@ -19,7 +19,7 @@ sources:
     resource: https://webmachinelearning.github.io/webmcp/
     title: WebMCP Draft Community Group Report
     author: organization:w3c-web-machine-learning-community-group
-    last_modified: 2026-08-26
+    last_modified: 2026-12-02
   - id: webmcp-explainer
     resource: https://github.com/webmachinelearning/webmcp/blob/main/README.md
     title: WebMCP explainer
@@ -36,7 +36,7 @@ sources:
     resource: https://developer.chrome.com/docs/ai/webmcp
     title: WebMCP
     author: organization:google
-    last_modified: 2026-08-07
+    last_modified: 2026-10-07
   - id: tag-webmcp-review
     resource: https://github.com/w3ctag/design-reviews/issues/1238
     title: "Incubation: WebMCP"
@@ -59,7 +59,7 @@ This standard applies when a web application registers, exposes, executes, consu
 
 WebMCP is a W3C Community Group draft, not a W3C Standard or a W3C Standards Track specification. Its API, security model, annotations, declarative form behavior, and browser support can change. Treat current browser implementations and origin trials as experimental compatibility targets, not proof of interoperability or production readiness.
 
-The standards review remains unsettled as of September 1, 2026. The W3C Technical Architecture Group review is in progress and identifies missing multi-stakeholder support. Mozilla's standards-position issue is labeled neutral. WebKit records opposition and identifies API-design, duplication, internationalization, portability, privacy, security, consent, use-case, and venue concerns. These positions do not decide whether a bounded experiment is useful, but they prohibit claims of web-platform consensus or portable support.
+The standards review remains unsettled as of December 3, 2026. The W3C Technical Architecture Group review is in progress and identifies missing multi-stakeholder support. Mozilla's standards-position issue is labeled neutral. WebKit records opposition and identifies API-design, duplication, internationalization, portability, privacy, security, consent, use-case, and venue concerns. These positions do not decide whether a bounded experiment is useful, but they prohibit claims of web-platform consensus or portable support.
 
 ## Rules
 
@@ -161,7 +161,7 @@ Do not use declarative `toolautosubmit` for a consequential action unless a sepa
 
 Use a secure context and keep the `tools` Permissions Policy at its least-privilege default. Expose a tool across origins only to an exact, potentially trustworthy origin with a documented need, owner, data path, and revocation route. Do not use broad domain patterns or convenience delegation.
 
-Tie each imperative registration to the document and feature state that makes the tool valid. Unregister it when the feature, account, authorization, selected resource, or owning component is no longer active. Rediscover tools after navigation or material state changes instead of relying on a stale registration or cached `RegisteredTool`.
+Tie each imperative registration to the document and feature state that makes the tool valid. Unregister it when the feature, account, authorization, selected resource, or owning component is no longer active. Rediscover tools after navigation or material state changes instead of relying on a stale registration or cached `Tool` object.
 
 **Why:** Cross-origin discovery and stale registrations can expose privileged functions to unintended callers or apply old schemas and assumptions to new state.
 
@@ -275,7 +275,7 @@ Treat the two caller models as separate trust boundaries. A `tools` Permissions 
 
 Return only the fields, records, precision, and history needed for the current task. Bound collection size, nesting, text length, and total serialized size. Include enough provenance, currency, scope, and authoritative identifiers to interpret and verify the result without returning unrelated page, account, or cross-site context.
 
-Do not return passwords, session values, bearer tokens, private keys, recovery codes, raw payment credentials, or other reusable secrets to agent context. Keep sensitive values in the trusted user interface or return a short-lived opaque reference whose redemption enforces identity, purpose, expiry, and one-time or bounded use. Do not treat `untrustedContentHint`, a future output schema, redaction after model ingestion, or a caller's promise not to retain data as a confidentiality control.
+Do not return passwords, session values, bearer tokens, private keys, recovery codes, raw payment credentials, or other reusable secrets to agent context. Keep sensitive values in the trusted user interface or return a short-lived opaque reference whose redemption enforces identity, purpose, expiry, and one-time or bounded use. Do not treat `untrustedContentHint`, an `outputSchema` declaration, redaction after model ingestion, or a caller's promise not to retain data as a confidentiality control.
 
 **Why:** The current API serializes callback results for the caller but does not define a sensitive-output primitive or complete output-schema enforcement. Excess results can expose protected data to the model, agent provider, logs, or a cross-origin consumer.
 
@@ -296,7 +296,7 @@ Keep the valid, labeled, keyboard-operable HTML form as the source of truth. Bef
 
 Do not send an entire successor document or the first available JSON-LD block to agent context as an implicit navigation result. Use an explicit, bounded response whose source and meaning are owned by the application, or stop and require the agent to observe the new document under a separately reviewed policy. When form removal, reset, attribute change, or navigation races with execution, fail closed and reconcile the authoritative submission state before retrying.
 
-**Why:** The draft specification's declarative section, schema-synthesis algorithm, cross-document result mechanism, and several lifecycle events remain incomplete or under debate. The explainer describes experimental behavior that one browser may implement differently.
+**Why:** The draft specification removed the declarative API on October 8, 2026. Declarative behavior, schema synthesis, and cross-document results are described only in the explainer and implemented experimentally in one browser, which may differ from it.
 
 **Verify:**
 
@@ -332,9 +332,9 @@ Define every text limit in a precise unit appropriate to its boundary, such as U
 
 Keep a tool name bound to one semantic capability and effect class. Do not unregister and immediately re-register the same name with an incompatible schema or effect while a document or invocation can still hold the old contract. Introduce a new name or versioned capability for an incompatible change, allow callers to rediscover it, and retire the old tool after pending executions and the documented compatibility window end.
 
-For a compatible metadata or schema change, quiesce new calls, resolve or cancel pending work according to the recorded policy, update the registration, and require rediscovery before execution. Do not cache a `RegisteredTool`, origin decision, or approval across navigation, document replacement, account change, authorization change, or a `toolchange` event.
+For a compatible metadata or schema change, quiesce new calls, resolve or cancel pending work according to the recorded policy, update the registration, and require rediscovery before execution. Do not cache a `Tool` object, origin decision, or approval across navigation, document replacement, account change, authorization change, or a `toolchange` event.
 
-**Why:** The current draft documents a race in which arguments selected for an old schema can reach a quickly re-registered tool with the same name. Discovery objects also bind to a document and origin whose state can change.
+**Why:** Earlier drafts allowed arguments selected for an old schema to reach a quickly re-registered tool with the same name; the current draft prevents this by keying execution to a per-registration tool identifier, but older browser builds and in-page consumers can still hold stale contracts. Discovery objects also bind to a document and origin whose state can change.
 
 **Verify:**
 
@@ -346,13 +346,13 @@ For a compatible metadata or schema change, quiesce new calls, resolve or cancel
 
 ## Guidance
 
-Use the current `document.modelContext` surface only against the exact draft and browser implementation recorded for the project. Older examples based on `navigator.modelContext`, `provideContext()`, or `clearContext()` do not match the reviewed August 26, 2026 Community Group draft.
+Use the current `document.modelContext` surface only against the exact draft and browser implementation recorded for the project. Older examples based on `navigator.modelContext`, `provideContext()`, or `clearContext()` do not match the reviewed December 2, 2026 Community Group draft.
 
 Prefer a small task-level tool over a low-level mirror of every button or a broad function that interprets many intents. A good tool reduces ambiguous actuation while leaving policy and state decisions in owned application code.
 
 Register a tool only while it is relevant. For a single-page application, bind registration and its abort controller to component teardown, account changes, route changes, and authorization changes. Treat `toolchange` as a discovery notification whose timing must not replace authoritative state checks.
 
-For declarative WebMCP, start from a valid, labeled, keyboard-operable HTML form. Review synthesized names, field descriptions, required state, constraints, submission behavior, and response handling as a tool contract. The declarative section of the current specification is incomplete, so do not infer behavior that exists only in the explainer or one browser build.
+For declarative WebMCP, start from a valid, labeled, keyboard-operable HTML form. Review synthesized names, field descriptions, required state, constraints, submission behavior, and response handling as a tool contract. The current specification no longer defines declarative WebMCP, so do not infer behavior that exists only in the explainer or one browser build.
 
 Use staged rollout and a kill switch for production experiments. Monitor registration failures, selection errors, denied approvals, canceled executions, duplicate prevention, authorization failures, tool-result mismatch, recovery, and fallback use without retaining unnecessary arguments or returned content.
 
@@ -360,7 +360,7 @@ Use staged rollout and a kill switch for production experiments. Monitor registr
 
 Treat the current external signals as deployment constraints, not as popularity scores.
 
-| Signal reviewed September 1, 2026 | Required interpretation |
+| Signal reviewed December 3, 2026 | Required interpretation |
 |---|---|
 | W3C Community Group Draft Report | Pin the reviewed draft and revalidate before each material release. Do not call it a W3C Standard. |
 | Chrome documentation and origin trial | Treat Chrome behavior as experimental implementation evidence, not cross-browser support. |
@@ -384,11 +384,11 @@ Compliant: The description remains fixed application text. The bounded query sch
 
 ## Sources
 
-- W3C Web Machine Learning Community Group, [WebMCP Draft Community Group Report](https://webmachinelearning.github.io/webmcp/), August 26, 2026. Reviewed September 1, 2026.
+- W3C Web Machine Learning Community Group, [WebMCP Draft Community Group Report](https://webmachinelearning.github.io/webmcp/), December 2, 2026. Reviewed December 3, 2026.
 - W3C Web Machine Learning Community Group, [WebMCP explainer](https://github.com/webmachinelearning/webmcp/blob/main/README.md). Reviewed September 1, 2026.
 - W3C Web Machine Learning Community Group, [WebMCP declarative API](https://github.com/webmachinelearning/webmcp/blob/main/declarative-api-explainer.md). Reviewed September 1, 2026.
 - W3C Web Machine Learning Community Group, [WebMCP security and privacy self-review](https://github.com/webmachinelearning/webmcp/blob/main/security-privacy-questionnaire.md). Reviewed September 1, 2026.
-- Google Chrome for Developers, [WebMCP](https://developer.chrome.com/docs/ai/webmcp), updated August 7, 2026. Reviewed September 1, 2026.
+- Google Chrome for Developers, [WebMCP](https://developer.chrome.com/docs/ai/webmcp), updated October 7, 2026. Reviewed December 3, 2026.
 - W3C Technical Architecture Group, [Incubation: WebMCP](https://github.com/w3ctag/design-reviews/issues/1238). Reviewed September 1, 2026.
 - Mozilla, [WebMCP standards position](https://github.com/mozilla/standards-positions/issues/1412). Reviewed September 1, 2026.
 - WebKit, [WebMCP standards position](https://github.com/WebKit/standards-positions/issues/670). Reviewed September 1, 2026.

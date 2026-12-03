@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [platform, web, engineering, security, privacy, operations]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [vercel-deployment, vercel-hosting, vercel-firewall, vercel-observability]
 tags: [playbook, vercel, deployment, firewall, observability]
 depends_on: [INTEGRATIONS-VENDOR, FND-CHANGE, WEB-QUALITY, OPERATIONS-RELIABILITY, OPERATIONS-LOGGING, PRIVACY-DATA, SECURITY-APPLICATION, SECURITY-SECRETS, AGENT-VERIFICATION]
@@ -25,7 +25,7 @@ sources:
     author: organization:vercel
   - id: vercel-sensitive-environment
     resource: https://vercel.com/docs/environment-variables/sensitive-environment-variables
-    title: Vercel sensitive environment variables
+    title: Vercel Config and Secret environment variables
     author: organization:vercel
   - id: vercel-firewall
     resource: https://vercel.com/docs/vercel-firewall
@@ -56,7 +56,7 @@ Load `integrations/vercel/manifest.yaml`, classify every in-scope surface throug
 ## Procedure
 
 1. **Fix the project boundary.** Record team, project, domains, environments, branch rules, root directory, regions, functions, integrations, storage, owners, billing, and incident contacts.
-2. **Separate configuration.** Scope production, preview, development, custom, and branch values intentionally. Mark secrets sensitive where supported, keep them out of client-prefixed variables and source, prevent previews from reaching production data, and use workload identity for runtime backend access where supported.
+2. **Separate configuration.** Scope production, preview, development, custom, and branch values intentionally. Store secrets as the Secret type, keep them out of client-prefixed variables and source, prevent previews from reaching production data, and use workload identity for runtime backend access where supported.
 3. **Bind build and configuration.** Pin deployment tooling, obtain the intended environment before build, run tests against the production-intended artifact, and record deployment ID, source commit, build configuration, migrations, and effective environment names without values.
 4. **Stage and promote.** Prefer an immutable tested production-intended deployment or an explicitly understood preview promotion path. Define promotion, stop, rollback, and compensation conditions. Confirm environment differences and stateful migrations before changing production aliases.
 5. **Review runtime and routing.** Match each function to its runtime, duration, region, concurrency, streaming, and background-work contract. Treat routing middleware as a security and cache boundary: keep authentication and authorization in the protected handler too, bound matcher scope, and test rewrites, redirects, prefetches, old clients, and version skew.
@@ -86,7 +86,7 @@ Load `integrations/vercel/manifest.yaml`, classify every in-scope surface throug
 
 - Vercel, [Promoting deployments](https://vercel.com/docs/deployments/promoting-a-deployment). Reviewed August 17, 2026.
 - Vercel, [Environment variables](https://vercel.com/docs/environment-variables). Reviewed August 17, 2026.
-- Vercel, [Sensitive environment variables](https://vercel.com/docs/environment-variables/sensitive-environment-variables). Reviewed August 17, 2026.
+- Vercel, [Config and Secret environment variables](https://vercel.com/docs/environment-variables/sensitive-environment-variables). Reviewed August 17, 2026.
 - Vercel, [Firewall](https://vercel.com/docs/vercel-firewall). Reviewed August 17, 2026.
 - Vercel, [Drains security](https://vercel.com/docs/drains/security). Reviewed August 17, 2026.
 - Vercel, [Runtime logs](https://vercel.com/docs/logs/runtime). Reviewed August 17, 2026.

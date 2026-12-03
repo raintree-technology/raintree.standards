@@ -7,16 +7,16 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [platform, edge, engineering, security, privacy, operations]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [cloudflare-integration, workers, pages-functions, edge-platform]
 tags: [playbook, cloudflare, workers, bindings, edge]
 depends_on: [INTEGRATIONS-VENDOR, API-CONTRACTS, FND-CHANGE, WEB-QUALITY, OPERATIONS-RELIABILITY, OPERATIONS-LOGGING, PRIVACY-DATA, SECURITY-APPLICATION, SECURITY-SECRETS, AGENT-VERIFICATION]
 generated: { by: codex/gpt-5, at: "2026-08-17T17:28:10Z" }
 sources:
   - id: cloudflare-workers
-    resource: https://developers.cloudflare.com/workers/best-practices/workers-best-practices/
+    resource: https://developers.cloudflare.com/workers/best-practices/
     title: Cloudflare Workers best practices
     author: organization:cloudflare
   - id: cloudflare-bindings
@@ -77,7 +77,7 @@ The Workers best-practices route and current Wrangler schema win when an older D
 
 ## Sources
 
-- Cloudflare, [Workers best practices](https://developers.cloudflare.com/workers/best-practices/workers-best-practices/). Reviewed August 17, 2026.
+- Cloudflare, [Workers best practices](https://developers.cloudflare.com/workers/best-practices/). Reviewed August 17, 2026.
 - Cloudflare, [Workers bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/). Reviewed August 17, 2026.
 - Cloudflare, [Service bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/). Reviewed August 17, 2026.
 - Cloudflare, [Workers secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Reviewed August 17, 2026.

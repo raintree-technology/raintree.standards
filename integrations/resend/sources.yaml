@@ -1,10 +1,10 @@
 version: 1
 integration: resend
-reviewed_on: 2026-08-17
+reviewed_on: 2026-12-03
 scope: Transactional email, domain authentication, delivery events, and suppression handling.
 freshness:
   cadence_days: 92
-  next_review: 2026-11-17
+  next_review: 2027-03-05
   event_triggers: [Resend API change, domain or sender change, deliverability incident]
 sources:
   - { id: RESEND-SRC-SEND, title: Send email, url: "https://resend.com/docs/send-with-nextjs", topic: server-side sending, authority: provider_documentation, volatility: medium }

@@ -6,9 +6,9 @@ type: playbook
 status: draft
 governance_status: draft
 owners: [seo, web, analytics]
-last_reviewed: 2026-08-13
-review_by: 2026-09-13
-stale_after: 2026-09-13
+last_reviewed: 2026-12-03
+review_by: 2027-01-03
+stale_after: 2027-01-03
 applies_to: [public-web-page, seo-monitoring]
 tags: [playbook, google, search-console, seo]
 depends_on: [SEO-FOUNDATIONS, ANALYTICS-MEASUREMENT, FND-EVIDENCE]
