@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [data, database, engineering, security, privacy, operations]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [neon-integration, postgres, database-change, preview-database]
 tags: [playbook, neon, postgres, pooling, branching, restore]
 depends_on: [INTEGRATIONS-VENDOR, DATA-DATABASE, DATA-QUALITY, FND-CHANGE, OPERATIONS-RELIABILITY, PRIVACY-DATA, SECURITY-APPLICATION, SECURITY-SECRETS, AGENT-VERIFICATION]
@@ -32,7 +32,7 @@ sources:
     title: Neon branching
     author: organization:neon
   - id: neon-restore
-    resource: https://neon.com/docs/introduction/branch-restore
+    resource: https://neon.com/docs/postgres/backup-restore/branch-restore
     title: Neon instant restore
     author: organization:neon
   - id: neon-ip-allow
@@ -83,5 +83,5 @@ Load `integrations/neon/manifest.yaml`, classify every in-scope surface through 
 - Neon, [Connection pooling](https://neon.com/docs/connect/connection-pooling). Reviewed August 17, 2026.
 - Neon, [Serverless driver](https://neon.com/docs/serverless/serverless-driver). Reviewed August 17, 2026.
 - Neon, [Branching](https://neon.com/docs/introduction/branching). Reviewed August 17, 2026.
-- Neon, [Instant restore](https://neon.com/docs/introduction/branch-restore). Reviewed August 17, 2026.
+- Neon, [Instant restore](https://neon.com/docs/postgres/backup-restore/branch-restore). Reviewed August 17, 2026.
 - Neon, [IP Allow](https://neon.com/docs/introduction/ip-allow). Reviewed August 17, 2026.

@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [legal, privacy, product, security, content]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [legal-document, terms-of-service, privacy-notice, cookie-notice, data-processing-addendum, acceptable-use-policy]
 tags: [legal, terms, privacy-notice, consent, contracts]
 depends_on: [PRIVACY-DATA, FND-TRUST, FND-EVIDENCE, FND-ACCESSIBILITY, WRITING-FUNCTIONAL, AGENT-VERIFICATION]
@@ -64,7 +64,7 @@ sources:
     title: Chabolla v. ClassPass Inc.
     author: organization:us-court-of-appeals-ninth-circuit
   - id: uscode-esign
-    resource: https://uscode.house.gov/view.xhtml?req=%28title%3A15+section%3A7001+edition%3Aprelim%29
+    resource: https://uscode.house.gov/us/usc/t15/s7001/
     title: 15 USC 7001 - General rule of validity
     author: organization:us-house-office-law-revision-counsel
   - id: ftc-negative-option-policy
@@ -535,7 +535,7 @@ Compliant: The audience decision governs marketing, onboarding, content, data co
 - European Commission, [Unfair contract terms directive](https://commission.europa.eu/law/law-topic/consumer-protection-law/consumer-contract-law/unfair-contract-terms-directive_en). Reviewed August 17, 2026. Apply only to the relevant consumer and jurisdictional scope.
 - UK Information Commissioner's Office, [Right to be informed checklists](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/the-right-to-be-informed/checklists/). Reviewed August 17, 2026. The ICO marked this guidance as under review following the Data (Use and Access) Act; recheck it before reliance.
 - US Court of Appeals for the Ninth Circuit, [Berman v. Freedom Financial Network, LLC](https://cdn.ca9.uscourts.gov/datastore/opinions/2022/04/05/20-16900.pdf), April 5, 2022, and [Chabolla v. ClassPass Inc.](https://cdn.ca9.uscourts.gov/datastore/opinions/2025/02/27/23-15999.pdf), February 27, 2025. Reviewed August 17, 2026. These cases inform the electronic-assent control; qualified counsel must apply the governing jurisdiction and current precedent.
-- Office of the Law Revision Counsel, US House of Representatives, [15 USC 7001 - General rule of validity](https://uscode.house.gov/view.xhtml?req=%28title%3A15+section%3A7001+edition%3Aprelim%29). Reviewed August 17, 2026. Apply its electronic-record and consumer-disclosure provisions only within their governing scope and exceptions.
+- Office of the Law Revision Counsel, US House of Representatives, [15 USC 7001 - General rule of validity](https://uscode.house.gov/us/usc/t15/s7001/). Reviewed August 17, 2026. Apply its electronic-record and consumer-disclosure provisions only within their governing scope and exceptions.
 - US Federal Trade Commission, [Enforcement Policy Statement Regarding Negative Option Marketing](https://www.ftc.gov/legal-library/browse/enforcement-policy-statement-regarding-negative-option-marketing), October 28, 2021, and [2026 Negative Option Rule ANPRM](https://www.ftc.gov/system/files/ftc_gov/pdf/p064202negativeoptionruleanprm.pdf), March 2026. Reviewed August 17, 2026. The ANPRM records that the 2024 amended rule was vacated in July 2025 and the prior rule was reinstated.
 - California Legislature, [Business and Professions Code section 17602](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=17602). Reviewed August 17, 2026. Apply only to covered offers after qualified review of the current text, effective dates, and exceptions.
 - California Department of Justice, [Global Privacy Control](https://www.oag.ca.gov/privacy/ccpa/gpc). Reviewed August 17, 2026.

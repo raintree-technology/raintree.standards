@@ -6,28 +6,28 @@ type: standard
 status: draft
 governance_status: draft
 owners: [engineering, security]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [javascript-change, typescript-change, javascript-repository, typescript-repository]
 tags: [engineering, javascript, typescript, biome, trellis, oxlint, anti-slop, linting, formatting]
 depends_on: [ENGINEERING-QUALITY]
 generated: { by: codex/gpt-5, at: "2026-08-17T16:57:33Z" }
 sources:
   - id: biome-getting-started
-    resource: https://biomejs.dev/guides/getting-started/
+    resource: https://biomejs.dev/installation/quick-start/
     title: Getting Started with Biome
     author: organization:biomejs
   - id: biome-configure
-    resource: https://biomejs.dev/guides/configure-biome/
+    resource: https://biomejs.dev/configuration/configure-biome/
     title: Configure Biome
     author: organization:biomejs
   - id: biome-big-projects
-    resource: https://biomejs.dev/guides/big-projects/
+    resource: https://biomejs.dev/configuration/big-projects/
     title: Use Biome in big projects
     author: organization:biomejs
   - id: biome-vcs
-    resource: https://biomejs.dev/guides/integrate-in-vcs/
+    resource: https://biomejs.dev/configuration/integrate-with-vcs/
     title: Integrate Biome with your VCS
     author: organization:biomejs
   - id: biome-ci
@@ -55,11 +55,11 @@ sources:
     title: Biome suppressions
     author: organization:biomejs
   - id: biome-editors
-    resource: https://biomejs.dev/editors/first-party-extensions/
+    resource: https://biomejs.dev/configuration/editors/
     title: Biome first-party editor extensions
     author: organization:biomejs
   - id: biome-migration
-    resource: https://biomejs.dev/guides/migrate-eslint-prettier/
+    resource: https://biomejs.dev/installation/migrate-from-other-tools/
     title: Migrate from ESLint and Prettier
     author: organization:biomejs
   - id: typescript-no-emit
@@ -99,8 +99,8 @@ sources:
     title: Oxlint automatic fixes
     author: organization:oxc-project
   - id: trellis-030
-    resource: https://github.com/raintree-technology/trellis/blob/d2b0f37abce4319c329f363b4cdb541d83d18db9/README.md
-    title: Trellis 0.3.0 README
+    resource: https://github.com/raintree-technology/trellis/blob/8830e61af67abd19c638ae4814b4d0b4000356c5/README.md
+    title: Trellis 0.3.2 README
     author: organization:raintree-technology
 ---
 
@@ -184,7 +184,7 @@ Start `files.includes` with a positive owned-scope pattern. Exclude build output
 **Level:** required  
 **Applies when:** A repository contains nested workspaces or package-level Biome configurations.
 
-Install Biome and Trellis at the repository root. Make every nested Biome configuration inherit the root with `"extends": ["//"]` and keep only package-specific scope or policy below it. Run the blocking full check from the root so all owned packages and nested configurations participate.
+Install Biome and Trellis at the repository root. Make every nested Biome configuration inherit the root with `"extends": "//"` and keep only package-specific scope or policy below it. Run the blocking full check from the root so all owned packages and nested configurations participate.
 
 **Why:** Independent package roots can drift to different Trellis versions, miss shared plugins, or pass locally while the repository as a whole fails.
 
@@ -507,10 +507,10 @@ Compare the tools' scope, semantics, severity, diagnostic quality, fix safety, a
 
 ## Guidance
 
-For Trellis 0.3.0, install `@raintree-technology/trellis@0.3.0` with its exact `@biomejs/biome@2.5.6` peer. Do not substitute the newest Biome release until Trellis declares it compatible.
+For Trellis 0.3.2, install `@raintree-technology/trellis@0.3.2` with its exact `@biomejs/biome@2.5.14` peer. Do not substitute the newest Biome release until Trellis declares it compatible.
 
 ```sh
-bun add --dev --exact @raintree-technology/trellis@0.3.0 @biomejs/biome@2.5.6
+bun add --dev --exact @raintree-technology/trellis@0.3.2 @biomejs/biome@2.5.14
 ```
 
 Start a new single-package repository with an explicit root configuration:
@@ -661,7 +661,7 @@ anti-slop 0.1.0 has this policy surface:
 
 Oxlint JavaScript plugins do not currently support rules that rely on TypeScript type awareness. anti-slop therefore detects its documented syntax and local-flow patterns; it does not prove that all values satisfy their declared types. Keep the independent TypeScript compiler and behavior gates required by `ENGINEERING-JS-QUALITY-014`.
 
-Trellis 0.3.0 has this effective policy surface:
+Trellis 0.3.2 has this effective policy surface:
 
 | Policy | Severity |
 |---|---|
@@ -733,12 +733,12 @@ Compliant: Exercise shared and tool-specific fixtures, compare actual matching b
 
 ## Sources
 
-- Biome, [Getting Started](https://biomejs.dev/guides/getting-started/), [Configure Biome](https://biomejs.dev/guides/configure-biome/), and [Use Biome in big projects](https://biomejs.dev/guides/big-projects/). Reviewed August 17, 2026 against website commit `033bb7a1bc4d8f0623cc6e9bf72cde2ff7bdfb92`.
-- Biome, [VCS integration](https://biomejs.dev/guides/integrate-in-vcs/), [Continuous Integration](https://biomejs.dev/recipes/continuous-integration/), and [CLI reference](https://biomejs.dev/reference/cli/). Reviewed August 17, 2026.
+- Biome, [Getting Started](https://biomejs.dev/installation/quick-start/), [Configure Biome](https://biomejs.dev/configuration/configure-biome/), and [Use Biome in big projects](https://biomejs.dev/configuration/big-projects/). Reviewed August 17, 2026 against website commit `033bb7a1bc4d8f0623cc6e9bf72cde2ff7bdfb92`.
+- Biome, [VCS integration](https://biomejs.dev/configuration/integrate-with-vcs/), [Continuous Integration](https://biomejs.dev/recipes/continuous-integration/), and [CLI reference](https://biomejs.dev/reference/cli/). Reviewed August 17, 2026.
 - Biome, [Formatter](https://biomejs.dev/formatter/), [Linter](https://biomejs.dev/linter/), [Assist](https://biomejs.dev/assist/), and [Suppressions](https://biomejs.dev/analyzer/suppressions/). Reviewed August 17, 2026.
-- Biome, [First-party editor extensions](https://biomejs.dev/editors/first-party-extensions/) and [Migrate from ESLint and Prettier](https://biomejs.dev/guides/migrate-eslint-prettier/). Reviewed August 17, 2026.
+- Biome, [First-party editor extensions](https://biomejs.dev/configuration/editors/) and [Migrate from ESLint and Prettier](https://biomejs.dev/installation/migrate-from-other-tools/). Reviewed August 17, 2026.
 - Microsoft, [TypeScript `noEmit`](https://www.typescriptlang.org/tsconfig/noEmit.html). Reviewed August 17, 2026.
-- Raintree Technology, [Trellis 0.3.0 README](https://github.com/raintree-technology/trellis/blob/d2b0f37abce4319c329f363b4cdb541d83d18db9/README.md), commit `d2b0f37abce4319c329f363b4cdb541d83d18db9`. Reviewed August 17, 2026.
+- Raintree Technology, [Trellis 0.3.2 README](https://github.com/raintree-technology/trellis/blob/8830e61af67abd19c638ae4814b4d0b4000356c5/README.md), commit `8830e61af67abd19c638ae4814b4d0b4000356c5`. Reviewed August 17, 2026.
 - Dylan Mulroy, [anti-slop 0.1.0 README](https://github.com/dmmulroy/anti-slop/blob/446268e5d15baa968eaec669ff65358d36ae6259/README.md), commit `446268e5d15baa968eaec669ff65358d36ae6259`. Reviewed August 17, 2026.
 - Oxc, [JavaScript plugins](https://oxc.rs/docs/guide/usage/linter/js-plugins.html), [configuration](https://oxc.rs/docs/guide/usage/linter/config.html), and [ignored files](https://oxc.rs/docs/guide/usage/linter/ignore-files.html). Reviewed August 17, 2026.
 - Oxc, [inline ignore comments](https://oxc.rs/docs/guide/usage/linter/ignore-comments.html), [continuous integration](https://oxc.rs/docs/guide/usage/linter/ci.html), [versioning](https://oxc.rs/docs/guide/usage/linter/versioning.html), and [automatic fixes](https://oxc.rs/docs/guide/usage/linter/automatic-fixes.html). Reviewed August 17, 2026.

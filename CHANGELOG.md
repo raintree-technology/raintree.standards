@@ -12,6 +12,12 @@ This file records material changes to governed requirements, profiles, schemas, 
 
 ## Unreleased
 
+- Renewed 30 expired source reviews and 7 integration source sets on
+  December 3, 2026, and corrected text that no longer matched its sources (Plaid environments, Vercel Secret type,
+  FCC 26-67, WebMCP draft changes, Trellis 0.3.2, Pino redaction, and moved
+  URLs). See `governance/agent-review-2026-12-03.md`. Human review remains
+  pending.
+
 - Added draft `ENGINEERING-TOOL-TELEMETRY`. External tools, CLIs, CI, agents,
   and shipped SDKs run with vendor telemetry, analytics, and crash reporting off
   by default, set in shared config, and checked after upgrades. Any telemetry left

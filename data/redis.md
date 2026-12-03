@@ -6,9 +6,9 @@ type: standard
 status: draft
 governance_status: draft
 owners: [data, engineering, operations, security]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [redis-change, redis-operation, cache-change, session-store-change, redis-stream-change]
 tags: [redis, cache, database, reliability, security, messaging]
 depends_on: [FND-CHANGE, FND-EVIDENCE, OPERATIONS-RELIABILITY, SECURITY-APPLICATION]

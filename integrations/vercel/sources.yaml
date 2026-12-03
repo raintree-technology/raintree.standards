@@ -1,10 +1,10 @@
 version: 1
 integration: vercel
-reviewed_on: 2026-08-17
+reviewed_on: 2026-12-03
 scope: Deployments, environment variables, observability, and firewall controls.
 freshness:
   cadence_days: 92
-  next_review: 2026-11-17
+  next_review: 2027-03-05
   event_triggers: [Vercel platform change, deployment pipeline change, security incident]
 sources:
   - { id: VERCEL-SRC-DEPLOY, title: Deployments, url: "https://vercel.com/docs/deployments", topic: build and promotion lifecycle, authority: provider_documentation, volatility: medium }

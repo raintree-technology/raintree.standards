@@ -1,10 +1,10 @@
 version: 1
 integration: plaid
-reviewed_on: 2026-08-17
+reviewed_on: 2026-12-03
 scope: Link tokens, public-token exchange, webhooks, environments, and data access.
 freshness:
   cadence_days: 92
-  next_review: 2026-11-17
+  next_review: 2027-03-05
   event_triggers: [Plaid API or Link change, product-scope change, webhook incident]
 sources:
   - { id: PLAID-SRC-LINK, title: Link, url: "https://plaid.com/docs/link/", topic: Link token and client flow, authority: provider_documentation, volatility: medium }

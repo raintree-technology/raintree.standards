@@ -5,10 +5,10 @@ description: Review ownership and freshness controls for external source sets us
 documents:
   - id: FND-ACCESSIBILITY
     owner: accessibility
-    source_version: current W3C recommendations and platform guidance reviewed 2026-08-13
-    reviewed_on: 2026-08-13
+    source_version: WCAG 2.2 (12 December 2024 edition), WAI-ARIA 1.2, Apple HIG Accessibility, and Android accessibility guidance reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-03-05
   - id: FND-EVIDENCE
     owner: standards
     source_version: NIST measurement guidance plus Anthropic, OpenAI, and Scale AI evaluation and deployment-simulation sources reviewed 2026-09-01
@@ -35,10 +35,10 @@ documents:
     next_review: 2027-02-16
   - id: AI-AGENTS
     owner: ai
-    source_version: Anthropic, OpenAI, Scale AI, and Cognition sources for agent architecture, containment, evaluation, instructions, observability, and production monitoring reviewed 2026-09-01
-    reviewed_on: 2026-09-01
+    source_version: Anthropic (research/ URLs), OpenAI (Agent Builder retired 2026-11-30; guardrails-and-approvals guide substituted), Scale AI, and Cognition sources for agent architecture, containment, evaluation, instructions, observability, and production monitoring reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-12-01
+    next_review: 2027-03-04
   - id: DATA-DATABASE
     owner: data
     source_version: PostgreSQL and MySQL engine guidance plus Stripe online-migration evidence reviewed 2026-09-01
@@ -53,10 +53,10 @@ documents:
     next_review: 2027-02-13
   - id: DATA-REDIS
     owner: data
-    source_version: Current Redis documentation for memory, eviction, keyspace, cache-aside, clients, commands, clustering, replication, persistence, security, observability, Pub/Sub, Streams, and distributed locks reviewed 2026-08-17
-    reviewed_on: 2026-08-17
+    source_version: Redis Open Source 8.12.0 release notes and current Redis documentation for memory, eviction, keyspace, cache-aside, clients, commands, clustering, replication, persistence, security, observability, Pub/Sub, Streams, and distributed locks rechecked 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: ENGINEERING-QUALITY
     owner: engineering
     source_version: NIST SSDF 1.1, SLSA 1.0, CISA Secure by Design, and GitHub developer-workflow evidence reviewed 2026-09-01
@@ -71,16 +71,16 @@ documents:
     next_review: 2027-02-28
   - id: ENGINEERING-CODE-REMOVAL
     owner: engineering
-    source_version: Knip first-cleanup, project-file, production, workspace, issue-resolution, auto-fix, and CI guidance; Ruff configuration, linter, F401, and F841 documentation; deptry rules and configuration; Vulture 2.16; Python import reference; and PyPA entry-point specification reviewed 2026-08-17
-    reviewed_on: 2026-08-17
+    source_version: Knip 6.50.0 first-cleanup, project-file, production, workspace, issue-resolution, auto-fix, CLI exit-code, and CI guidance; Ruff 0.17.6; deptry 0.25.1 rules and configuration; Vulture 2.16; Python import reference; and PyPA entry-point specification rechecked 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: ENGINEERING-JS-QUALITY
     owner: engineering
-    source_version: Biome 2 configuration, monorepo, VCS, CI, CLI, formatter, linter, Assist, suppression, editor, and migration documentation at website commit 033bb7a1bc4d8f0623cc6e9bf72cde2ff7bdfb92; TypeScript noEmit documentation; Trellis 0.3.0 commit d2b0f37abce4319c329f363b4cdb541d83d18db9; anti-slop 0.1.0 commit 446268e5d15baa968eaec669ff65358d36ae6259; Oxlint JavaScript-plugin, configuration, ignore, CI, versioning, and automatic-fix documentation; and oxlint and @oxlint/plugins 1.78.0 reviewed 2026-08-17
-    reviewed_on: 2026-08-17
+    source_version: Biome 2 configuration, monorepo, VCS, CI, CLI, formatter, linter, Assist, suppression, editor, and migration documentation (relocated /configuration and /installation pages) rechecked against Biome 2.6.9; TypeScript noEmit documentation; Trellis 0.3.2 commit 8830e61af67abd19c638ae4814b4d0b4000356c5 with Biome 2.5.14; anti-slop 0.1.0 commit 446268e5d15baa968eaec669ff65358d36ae6259 (upstream 0.1.2 and its 2026-11-20 cloudflare/oxlint-config recommendation noted); Oxlint JavaScript-plugin, configuration, ignore, CI, versioning, and automatic-fix documentation; and oxlint and @oxlint/plugins 1.96.0 reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: ENGINEERING-TOOL-TELEMETRY
     owner: engineering
     source_version: Next.js, Turborepo, Vercel CLI, Storybook, Prisma CLI, and Astro telemetry documentation and Claude Code environment-variable reference reviewed 2026-11-28
@@ -107,34 +107,34 @@ documents:
     next_review: 2027-02-13
   - id: MARKETING-LIFECYCLE
     owner: marketing
-    source_version: FTC and ICO guidance plus Marketing Skills coverage inventory reviewed 2026-08-13
-    reviewed_on: 2026-08-13
+    source_version: FTC and ICO guidance plus Marketing Skills coverage inventory reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-03-05
   - id: MARKETING-PAID-MEDIA
     owner: marketing
-    source_version: current FTC, European Commission DSA, and ICO guidance reviewed 2026-08-13
-    reviewed_on: 2026-08-13
+    source_version: current FTC, European Commission DSA, and ICO guidance reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-03-05
   - id: MARKETING-DIRECT-OUTREACH
     owner: privacy
-    source_version: current FTC CAN-SPAM, ICO electronic-mail, and FCC consent guidance reviewed 2026-08-13
-    reviewed_on: 2026-08-13
+    source_version: current FTC CAN-SPAM, ICO electronic-mail (DUAA charity soft opt-in), and FCC consent-revocation guidance including FCC 26-67 reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-03-05
   - id: MARKETING-PUBLIC-ENGAGEMENT
     owner: marketing
-    source_version: current FTC endorsement and review rules plus European Commission DSA guidance reviewed 2026-08-13
-    reviewed_on: 2026-08-13
+    source_version: current FTC endorsement and review rules plus European Commission DSA guidance reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-03-05
   - id: MARKETING-DISTRIBUTION
     owner: marketing
-    source_version: current FTC advertising, endorsement, promotion, and lead-generation guidance reviewed 2026-08-13
-    reviewed_on: 2026-08-13
+    source_version: current FTC advertising, endorsement, promotion, and lead-generation guidance reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-03-05
   - id: MARKETING-PROJECT-SHOWCASE
     owner: marketing
     source_version: Raintree internal project-record contract plus GitHub README, W3C clear-content, and Schema.org SoftwareApplication references reviewed 2026-09-01
@@ -149,16 +149,16 @@ documents:
     next_review: 2027-02-13
   - id: DISCOVERY-APP-STORES
     owner: product
-    source_version: current Apple App Store and Google Play listing, review, and privacy documentation reviewed 2026-08-13
-    reviewed_on: 2026-08-13
+    source_version: current Apple App Store (App Review Guidelines rev. 2026-10-16) and Google Play listing, review, and privacy documentation reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-03-05
   - id: MEDIA-PRODUCTION-RIGHTS
     owner: content
-    source_version: US Copyright Office AI and permission guidance plus current W3C media accessibility guidance reviewed 2026-08-13
-    reviewed_on: 2026-08-13
+    source_version: US Copyright Office AI and permission guidance plus current W3C media accessibility guidance reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-03-05
   - id: OPERATIONS-RELIABILITY
     owner: operations
     source_version: NIST CSF 2.0, SP 800-61r3, SP 800-161r1, Google SRE, and AWS Well-Architected Reliability reviewed 2026-09-01
@@ -167,10 +167,10 @@ documents:
     next_review: 2027-03-01
   - id: OPERATIONS-LOGGING
     owner: engineering
-    source_version: Pino 10.3.1 API, asynchronous, browser, bundling, child logger, LTS, redaction, transport, and web framework documentation; current Node.js async context, process, and stream documentation; OpenTelemetry logs data model and service semantic conventions; OWASP Logging Cheat Sheet; and W3C Trace Context reviewed 2026-08-17
-    reviewed_on: 2026-08-17
+    source_version: Pino 10.4.0 release (browser redaction) plus Pino 10.3.1 API, asynchronous, browser, bundling, child logger, LTS, redaction, transport, and web framework documentation; current Node.js async context, process, and stream documentation; OpenTelemetry logs data model and service semantic conventions; OWASP Logging Cheat Sheet as of 2026-12-02; and W3C Trace Context reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: PRODUCT-DELIVERY
     owner: product
     source_version: UK Government Service Standard source set reviewed 2026-08-13
@@ -179,22 +179,22 @@ documents:
     next_review: 2027-02-13
   - id: SEO-FOUNDATIONS
     owner: seo
-    source_version: Google Search and AI-search guidance; Microsoft; IETF HTTP, robots, Markdown media type, and Web Linking; llms.txt proposal v2; OpenAI publisher crawler guidance; and Marketing Skills seo-audit 2.0.0, ai-seo 2.2.0, and schema 2.0.0 at e55de886, reviewed 2026-09-01; GEO Optimizer CLI 4.17.1 procedure added 2026-09-08
-    reviewed_on: 2026-09-01
+    source_version: Google Search and AI-search guidance (AI-optimization guide updated 2026-12-02); Microsoft; IETF HTTP, robots, Markdown media type, and Web Linking; llms.txt proposal v2.1; OpenAI crawler overview (Publishers FAQ retired); Marketing Skills seo-audit 2.0.0, ai-seo 2.2.0, and schema 2.0.0 at e55de886; and GEO Optimizer CLI 4.17.1 reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-02-14
   - id: WEB-QUALITY
     owner: web
-    source_version: document source set reviewed 2026-08-13
-    reviewed_on: 2026-08-13
+    source_version: WCAG 2.2 (12 December 2024 edition), WHATWG HTML, RFC 9110, Ethical Web Principles, CSP Level 3 and Permissions Policy working drafts, Referrer Policy, and Core Web Vitals thresholds (LCP 2.5 s, INP 200 ms, CLS 0.1) reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-03-05
   - id: WEB-WEBMCP
     owner: web
-    source_version: WebMCP Draft Community Group Report dated 2026-08-26, WebMCP explainer, declarative API explainer, security and privacy self-review, Chrome documentation updated 2026-08-07, W3C TAG design review 1238, Mozilla standards position 1412, and WebKit standards position 670; reviewed 2026-09-01
-    reviewed_on: 2026-09-01
+    source_version: WebMCP Draft Community Group Report dated 2026-12-02 (declarative API removed 2026-10-08, Tool interface, outputSchema, consequentialHint), WebMCP explainer, declarative API explainer, security and privacy self-review, Chrome documentation updated 2026-10-07, W3C TAG design review 1238, Mozilla standards position 1412 (neutral), and WebKit standards position 670 (oppose) reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-12-01
+    next_review: 2027-03-04
   - id: DESIGN-INTERACTION
     owner: design
     source_version: WCAG 2.2, USWDS, and Apple HIG reviewed 2026-08-13; Emil Kowalski design-engineering guidance; Linear design guidance; Apple fluid-interface and typography sessions; Google animation guidance; Vercel agent-design evaluation guidance; Anthropic and OpenAI agent-evaluation guidance; Playwright visual-comparison guidance; W3C accessibility-evaluation guidance; GOV.UK Design System contribution criteria; and Design Tokens Format Module 2025.10 reviewed 2026-09-01
@@ -203,10 +203,10 @@ documents:
     next_review: 2027-03-01
   - id: PLAYBOOK-AGENT-DESIGN-GUIDANCE
     owner: design
-    source_version: Anshu Chimala's agent-design exploration, critique, generated-media, and subtractive-polish guidance published 2026-09-01; Vercel design.md and product-design evaluation guidance; Anthropic and OpenAI agent-evaluation guidance; Playwright visual-comparison guidance; W3C accessibility-evaluation guidance; GOV.UK Design System contribution criteria; and Design Tokens Format Module 2025.10 reviewed 2026-09-01
-    reviewed_on: 2026-09-01
+    source_version: Anshu Chimala's agent-design guidance published 2026-09-01; Vercel design.md and product-design evaluation guidance; Anthropic (research/ URL) and OpenAI evaluation-best-practices guidance; Playwright visual-comparison guidance; W3C accessibility-evaluation guidance; GOV.UK Design System contribution criteria; and Design Tokens Format Module 2025.10 reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-12-01
+    next_review: 2027-03-04
   - id: AGENT-VERIFICATION
     owner: standards
     source_version: document source set reviewed 2026-08-13
@@ -239,10 +239,10 @@ documents:
     next_review: 2027-02-13
   - id: LEGAL-PUBLISHED-TERMS
     owner: legal
-    source_version: Harvey legal architecture plus current US court, US Code, FTC, California, CPPA, EU, EDPB, UK, and ICO sources for assent, fairness, delivery, subscriptions, tracking, minors, enforcement, and transfers reviewed 2026-08-17
-    reviewed_on: 2026-08-17
+    source_version: Harvey legal architecture plus current US court, US Code (OLRC new URL), FTC negative-option (Feb 2026 restoration, Mar 2026 ANPRM, no NPRM), COPPA, California ARL and CPPA, EU (Digital Omnibus not adopted), EDPB, UK, and ICO sources reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: SECURITY-APPLICATION
     owner: security
     source_version: document source set reviewed 2026-08-13
@@ -251,10 +251,10 @@ documents:
     next_review: 2027-02-13
   - id: SECURITY-SECRETS
     owner: security
-    source_version: current Infisical organization, identities, RBAC, privileges, approvals, workload authentication, delivery, local development, project configuration, references, imports, syncs, rotation, dynamic secrets, version recovery, scanning, SSO, audit, and production-hardening documentation reviewed 2026-08-16
-    reviewed_on: 2026-08-16
+    source_version: current Infisical organization, identities, RBAC, privileges, approvals, workload authentication, delivery, local development, project configuration, references, imports, syncs, rotation, dynamic secrets, version recovery, scanning, SSO, audit, and production-hardening documentation spot-checked through v0.167.20 on 2026-12-03; approval soft-enforcement and PIT scope changes referred to security review
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-16
+    next_review: 2027-03-05
   - id: INTEGRATIONS-VENDOR
     owner: platform
     source_version: NIST SP 800-161r1, NIST SP 800-53 Revision 5 Update 1, and CISA Secure by Design cross-provider controls reviewed 2026-09-01; provider facts remain owned by integration playbooks
@@ -263,40 +263,40 @@ documents:
     next_review: 2027-03-01
   - id: PLAYBOOK-STRIPE
     owner: payments
-    source_version: Stripe payment, key, idempotency, webhook, Connect, Billing, Tax, and launch guidance plus stripe:stripe-best-practices reviewed 2026-08-17
-    reviewed_on: 2026-08-17
+    source_version: Stripe API changelog through 2026-11-18.endive (dahlia, endive; payment-method-type parameter removal, payment request button deprecation), payment, key, idempotency, webhook, Connect, Billing, Tax, and go-live guidance reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: PLAYBOOK-PLAID
     owner: financial-data
-    source_version: Plaid launch, Link, token, webhook, environment, and security guidance reviewed 2026-08-17; provider skill not available
-    reviewed_on: 2026-08-17
+    source_version: Plaid launch checklist, Link, webhook and webhook-verification, security, environments (Sandbox and Production only; Trial plans) and changelog through 2026-12-01 reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: PLAYBOOK-VERCEL
     owner: platform
-    source_version: Vercel deployment, environment, observability, drain, and firewall guidance plus routed Vercel skills reviewed 2026-08-17
-    reviewed_on: 2026-08-17
+    source_version: Vercel promotion, environment variables (Config/Secret types since 2026-08-24), firewall, drains security, runtime logs, and changelog through 2026-10 reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: PLAYBOOK-RESEND
     owner: lifecycle
-    source_version: Resend sending, domains, idempotency, and webhook guidance plus vercel:email reviewed 2026-08-17
-    reviewed_on: 2026-08-17
+    source_version: Resend sending, domains, idempotency (24h window), Svix webhook verification guidance and React Email docs reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: PLAYBOOK-NEON
     owner: data
-    source_version: Neon connection, pooling, branch, network, and recovery guidance plus neon-postgres:neon-postgres reviewed 2026-08-17
-    reviewed_on: 2026-08-17
+    source_version: Neon connection, pooling, serverless driver, branching, instant restore (moved to /docs/postgres/backup-restore/), and IP allow guidance reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: PLAYBOOK-CLOUDFLARE
     owner: platform
-    source_version: Cloudflare platform, Workers, bindings, caching, and security guidance plus cloudflare skills reviewed 2026-08-17
-    reviewed_on: 2026-08-17
+    source_version: Cloudflare Workers best practices (moved to /workers/best-practices/), bindings, service bindings, secrets, and Wrangler configuration reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-17
+    next_review: 2027-03-05
   - id: PATTERN-FEDERATED-KNOWLEDGE
     owner: knowledge
     source_version: Cerebras knowledge-base article capture dated 2026-07-16, SIGIR 2009 reciprocal rank fusion paper, and W3C PROV-O reviewed 2026-08-16
@@ -311,31 +311,31 @@ documents:
     next_review: 2027-02-16
   - id: PATTERN-VERIFIED-AGENT-WORKFLOW
     owner: ai
-    source_version: PolicyStrata commit e316ac8460f13b2960834342d4a0cdd2b6a3b1a2 and Anthropic Claude Cookbooks commit 35f2eec7e44897c537e44441b7dff2f0ecbfb804 reviewed 2026-08-16
-    reviewed_on: 2026-08-16
+    source_version: PolicyStrata commit e316ac8460f13b2960834342d4a0cdd2b6a3b1a2 and Anthropic Claude Cookbooks commit 35f2eec7e44897c537e44441b7dff2f0ecbfb804 rechecked 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-16
+    next_review: 2027-03-05
   - id: PLAYBOOK-APPLE-HIG
     owner: design
-    source_version: current Apple HIG rechecked 2026-09-01; documented HIG Doctor 2.0.0 / snapshot 2025-02-02 retained from the 2026-08-13 tool review
-    reviewed_on: 2026-09-01
+    source_version: current Apple HIG (What's New through 2026-11-06) and HIG Doctor 2.1.0 / JSON schema 2 / snapshot 2025-02-02 rechecked 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-12-01
+    next_review: 2027-03-04
   - id: APPLE-PLATFORM-INTERACTION
     owner: apple-platforms
-    source_version: Apple HIG design principles, platform design pages for iOS, iPadOS, macOS, tvOS, watchOS, and visionOS, accessibility, layout, color, and right-to-left guidance reviewed 2026-09-01
-    reviewed_on: 2026-09-01
+    source_version: Apple HIG design principles, platform design pages for iOS, iPhone Duo, iPadOS, macOS (touch input), tvOS, watchOS, and visionOS, accessibility, layout, color, and right-to-left guidance, and HIG What's New through 2026-11-06 reviewed 2026-12-03; iPhone Duo and Mac touch scenario coverage referred to the design owner
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-12-01
+    next_review: 2027-03-04
   - id: PLAYBOOK-GA4
     owner: analytics
-    source_version: current Google Analytics 4 documentation reviewed 2026-08-13
-    reviewed_on: 2026-08-13
+    source_version: Google Analytics 4 events, Measurement Protocol validation, ecommerce, consent, attribution, and What's new through 2026-11-18 reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-13
+    next_review: 2027-03-05
   - id: PLAYBOOK-GSC
     owner: seo
-    source_version: current Google Search Central, Search Console reports and settings, Search Console API, BigQuery bulk export, and eligible Indexing API boundaries reviewed 2026-10-08
-    reviewed_on: 2026-10-08
+    source_version: current Google Search Central, Search Console reports and settings (generative AI clicks/CTR, query groups, property groups), Search Analytics API (branded, webMultimodal, filterLists), BigQuery bulk export, and eligible Indexing API boundaries reviewed 2026-12-03
+    reviewed_on: 2026-12-03
     volatility: high
-    next_review: 2026-11-08
+    next_review: 2027-01-03

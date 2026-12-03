@@ -6,9 +6,9 @@ type: playbook
 status: draft
 governance_status: draft
 owners: [analytics, privacy, engineering, marketing]
-last_reviewed: 2026-08-13
-review_by: 2026-11-13
-stale_after: 2026-11-13
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [analytics-implementation, ga4]
 tags: [playbook, google, ga4, analytics]
 depends_on: [ANALYTICS-MEASUREMENT, PRIVACY-DATA, FND-EVIDENCE]

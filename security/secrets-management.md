@@ -6,9 +6,9 @@ type: standard
 status: draft
 governance_status: draft
 owners: [security, platform, engineering, operations]
-last_reviewed: 2026-08-16
-review_by: 2026-11-16
-stale_after: 2026-11-16
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [software-change, service-change, repository-change, deployment-change, incident-response]
 tags: [security, secrets, credentials, infisical, identity, rotation]
 depends_on: [FND-CHANGE, FND-EVIDENCE, AGENT-VERIFICATION]

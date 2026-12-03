@@ -6,9 +6,9 @@ type: foundation
 status: draft
 governance_status: draft
 owners: [accessibility, design, engineering]
-last_reviewed: 2026-08-13
-review_by: 2026-11-13
-stale_after: 2026-11-13
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [user-interface, content, communication]
 tags: [accessibility, inclusive-design, interaction]
 depends_on: [FND-EVIDENCE, FND-TRUST]

@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [marketing, sales, privacy, legal]
-last_reviewed: 2026-08-13
-review_by: 2026-11-13
-stale_after: 2026-11-13
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [cold-email, prospecting, direct-message, marketing-call, marketing-text]
 tags: [marketing, outreach, prospecting, communications]
 depends_on: [MARKETING-LIFECYCLE, PRIVACY-DATA, FND-TRUST, CONTENT-INTERFACE]
@@ -26,6 +26,10 @@ sources:
   - id: fcc-revocation
     resource: https://docs.fcc.gov/public/attachments/FCC-24-24A1_Rcd.pdf
     title: Rules concerning revocation of consent for robocalls and robotexts
+    author: organization:us-federal-communications-commission
+  - id: fcc-revocation-2026
+    resource: https://docs.fcc.gov/public/attachments/FCC-26-67A1.pdf
+    title: Order amending robocall and robotext consent revocation rules (FCC 26-67)
     author: organization:us-federal-communications-commission
 ---
 
@@ -178,4 +182,4 @@ Compliant: Verify provenance and permission scope, identify the sender and comme
 
 - US Federal Trade Commission, [CAN-SPAM Act: A Compliance Guide for Business](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business). Reviewed August 13, 2026.
 - UK Information Commissioner's Office, [Guidance on direct marketing using electronic mail](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/). Reviewed August 13, 2026.
-- US Federal Communications Commission, [Rules concerning revocation of consent for robocalls and robotexts](https://docs.fcc.gov/public/attachments/FCC-24-24A1_Rcd.pdf). Reviewed August 13, 2026.
+- US Federal Communications Commission, [Rules concerning revocation of consent for robocalls and robotexts](https://docs.fcc.gov/public/attachments/FCC-24-24A1_Rcd.pdf). Reviewed August 13, 2026. Amended by [FCC 26-67](https://docs.fcc.gov/public/attachments/FCC-26-67A1.pdf), effective November 25, 2026, which narrows revocation scope for informational messages and permits a designated exclusive revocation method. Reviewed December 3, 2026.

@@ -1,16 +1,16 @@
 version: 1
 integration: cloudflare
-reviewed_on: 2026-08-17
+reviewed_on: 2026-12-03
 scope: Workers runtime, bindings, secrets, deployment, caching, and traffic controls.
 freshness:
   cadence_days: 92
-  next_review: 2026-11-17
+  next_review: 2027-03-05
   event_triggers: [Workers compatibility change, binding or deployment change, traffic incident]
 sources:
   - { id: CLOUDFLARE-SRC-WORKERS, title: Workers, url: "https://developers.cloudflare.com/workers/", topic: runtime and deployment model, authority: provider_documentation, volatility: medium }
   - { id: CLOUDFLARE-SRC-BINDINGS, title: Bindings, url: "https://developers.cloudflare.com/workers/runtime-apis/bindings/", topic: resource and secret bindings, authority: provider_documentation, volatility: medium }
   - { id: CLOUDFLARE-SRC-CACHE, title: Cache, url: "https://developers.cloudflare.com/workers/runtime-apis/cache/", topic: cache behavior, authority: provider_documentation, volatility: medium }
-  - { id: CLOUDFLARE-SRC-BEST, title: Workers best practices, url: "https://developers.cloudflare.com/workers/best-practices/workers-best-practices/", topic: runtime patterns and anti-patterns, authority: provider_documentation, volatility: high }
+  - { id: CLOUDFLARE-SRC-BEST, title: Workers best practices, url: "https://developers.cloudflare.com/workers/best-practices/", topic: runtime patterns and anti-patterns, authority: provider_documentation, volatility: high }
   - { id: CLOUDFLARE-SRC-OBS, title: Workers observability, url: "https://developers.cloudflare.com/workers/observability/", topic: logs and traces, authority: provider_documentation, volatility: high }
   - { id: CLOUDFLARE-SRC-WAF, title: Web Application Firewall, url: "https://developers.cloudflare.com/waf/", topic: traffic security controls, authority: provider_documentation, volatility: high }
   - { id: CLOUDFLARE-SRC-GRADUAL, title: Gradual deployments, url: "https://developers.cloudflare.com/workers/configuration/versions-and-deployments/gradual-deployments/", topic: staged Worker release, authority: provider_documentation, volatility: high }

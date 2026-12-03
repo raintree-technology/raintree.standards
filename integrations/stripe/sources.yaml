@@ -1,10 +1,10 @@
 version: 1
 integration: stripe
-reviewed_on: 2026-08-17
+reviewed_on: 2026-12-03
 scope: Payment creation, webhooks, idempotency, and API lifecycle.
 freshness:
   cadence_days: 92
-  next_review: 2026-11-17
+  next_review: 2027-03-05
   event_triggers: [Stripe API version change, payment flow change, webhook delivery incident]
 sources:
   - { id: STRIPE-SRC-PAYMENTS, title: Payment Intents API, url: "https://docs.stripe.com/payments/payment-intents", topic: payment lifecycle, authority: provider_documentation, volatility: medium }

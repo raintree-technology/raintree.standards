@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [apple-platforms, design, engineering, accessibility]
-last_reviewed: 2026-09-01
-review_by: 2026-12-01
-stale_after: 2026-12-01
+last_reviewed: 2026-12-03
+review_by: 2027-03-04
+stale_after: 2027-03-04
 applies_to: [apple-interface, ios, ipados, macos, tvos, watchos, visionos]
 tags: [apple, hig, platform-design, interaction, accessibility]
 depends_on: [DESIGN-INTERACTION, FND-ACCESSIBILITY, CONTENT-INTERFACE, FND-TRUST]

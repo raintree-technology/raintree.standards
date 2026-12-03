@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [product, marketing, mobile, privacy, legal]
-last_reviewed: 2026-08-13
-review_by: 2026-11-13
-stale_after: 2026-11-13
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [app-store-submission, app-store-optimization]
 tags: [discovery, app-store, aso, mobile]
 depends_on: [MARKETING-LIFECYCLE, PRODUCT-DELIVERY, FND-EVIDENCE, PRIVACY-DATA]

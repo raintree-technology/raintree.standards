@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [financial-data, product, engineering, security, privacy, operations]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-03
+review_by: 2027-03-05
+stale_after: 2027-03-05
 applies_to: [plaid-integration, financial-data, account-linking, identity-verification]
 tags: [playbook, plaid, financial-data, link, webhooks]
 depends_on: [INTEGRATIONS-VENDOR, API-CONTRACTS, FND-TRUST, FND-CHANGE, OPERATIONS-RELIABILITY, PRIVACY-DATA, SECURITY-APPLICATION, SECURITY-SECRETS, AGENT-VERIFICATION]
@@ -54,7 +54,7 @@ Load `integrations/plaid/manifest.yaml`, classify every in-scope surface through
 ## Procedure
 
 1. **Define the authorized purpose.** Record people, countries, products, data fields, frequency, retention, recipients, decisions, consent or other authority, deletion, and support path. Request only the products and data needed for that purpose.
-2. **Separate environments and identities.** Keep Sandbox, Development, and Production clients, secrets, templates, webhooks, Items, and access tokens separate. Keep access tokens server-side and out of logs, analytics, URLs, and client storage.
+2. **Separate environments and identities.** Keep Sandbox and Production clients, secrets, templates, webhooks, Items, and access tokens separate. Keep access tokens server-side and out of logs, analytics, URLs, and client storage.
 3. **Implement Link and Item lifecycle.** Bind Link tokens to the intended user and purpose. Handle success, exit, OAuth return, institution failure, invalid credentials, update mode, disconnected Items, changed accounts, revoked permissions, and user offboarding.
 4. **Process and verify webhooks.** Verify the Plaid signature with a maintained JWT/JWK library and current key, enforce algorithm and key constraints, persist before acknowledging, and handle duplicates and out-of-order events. Recover missed events by querying the authoritative product endpoint.
 5. **Keep data current.** Implement the product-specific cursor or pagination contract and restart behavior. For cursor feeds, commit page changes and the resulting cursor together, continue until the provider reports no more pages, and restart the documented mutation path without exposing a partial projection. Treat the webhook as a wake-up signal rather than the only record of change. Treat absence, stale data, `no_data`, and provider errors according to documented semantics rather than as a negative result.

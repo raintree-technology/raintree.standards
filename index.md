@@ -154,6 +154,7 @@ choose a profile under **Task profiles**.
 * [Documentation accessibility and reader review](governance/documentation-quality.md) - Accessibility target, supported environments, and evidence for public documentation.
 * [Exceptions](governance/exceptions.md) - Scoped deviation records and approval boundaries.
 * [Version 1.0 readiness](governance/v1-readiness.md) - Release gates, reviewer roles, walkthroughs, and unresolved blockers.
+* [Source review, December 2026](governance/agent-review-2026-12-03.md) - Source freshness renewal, corrections, and open human review items.
 * [Full-catalog agent review](governance/agent-review-2026-08-13.md) - Source, structure, routing, policy-scope findings, and review limitations.
 * [License](LICENSE.md) - Reuse terms for standards content and repository software.
 * [Standard template](templates/standard.md) - Starting point for a governed standard.

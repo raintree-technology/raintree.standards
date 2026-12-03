@@ -6,9 +6,9 @@ type: playbook
 status: draft
 governance_status: draft
 owners: [design, apple-platforms, accessibility, engineering]
-last_reviewed: 2026-09-01
-review_by: 2026-12-01
-stale_after: 2026-12-01
+last_reviewed: 2026-12-03
+review_by: 2027-03-04
+stale_after: 2027-03-04
 applies_to: [apple-interface, apple-platform]
 tags: [playbook, apple, hig, audit]
 depends_on: [APPLE-PLATFORM-INTERACTION, DESIGN-INTERACTION, FND-ACCESSIBILITY, CONTENT-INTERFACE]
@@ -38,7 +38,7 @@ Use this playbook to collect the evidence required by `APPLE-PLATFORM-INTERACTIO
 
 ## Version record
 
-At the August 13, 2026 review, the HIG Doctor repository documented JSON schema version 2, tool version 2.0.0, and an Apple HIG content snapshot dated February 2, 2025. Record the actual tool, rules catalog, engine tier, configuration, baseline, and HIG snapshot used for each audit; recheck current releases rather than copying these values.
+At the December 3, 2026 review, the HIG Doctor repository documented JSON schema version 2, tool version 2.1.0, and an Apple HIG content snapshot dated February 2, 2025. Record the actual tool, rules catalog, engine tier, configuration, baseline, and HIG snapshot used for each audit; recheck current releases rather than copying these values.
 
 ## Procedure
 

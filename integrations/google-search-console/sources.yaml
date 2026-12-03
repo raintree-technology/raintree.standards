@@ -1,6 +1,6 @@
 version: 1
 integration: google-search-console
-reviewed_on: 2026-10-08
+reviewed_on: 2026-12-03
 scope: >-
   Current official Google Search Console reports, settings, APIs, BigQuery export,
   notifications, and directly adjacent Google tools required to interpret or act on
@@ -8,7 +8,7 @@ scope: >-
   defines an operational boundary used by this bundle.
 freshness:
   cadence_days: 31
-  next_review: 2026-11-08
+  next_review: 2027-01-03
   event_triggers:
     - Google changes the Reports at a glance, property settings, shopping, or platform-property inventories.
     - An API discovery document, OAuth scope, permission matrix, quota, field, enum, or deprecation changes.

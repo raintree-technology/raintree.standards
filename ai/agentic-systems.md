@@ -6,24 +6,24 @@ type: standard
 status: draft
 governance_status: draft
 owners: [ai, product, engineering, security, privacy]
-last_reviewed: 2026-08-13
-review_by: 2027-02-13
-stale_after: 2027-02-13
+last_reviewed: 2026-12-03
+review_by: 2027-03-04
+stale_after: 2027-03-04
 applies_to: [agentic-system, product-feature]
 tags: [ai, agents, tools, evaluation, safety, context]
 depends_on: [FND-EVIDENCE, FND-TRUST, FND-CHANGE, AGENT-VERIFICATION, PRIVACY-DATA]
 generated: { by: codex/gpt-5, at: "2026-08-13T19:35:12Z" }
 sources:
   - id: anthropic-effective-agents
-    resource: https://www.anthropic.com/engineering/building-effective-agents
+    resource: https://www.anthropic.com/research/building-effective-agents
     title: Building effective agents
     author: organization:anthropic
   - id: anthropic-agent-evals
-    resource: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    resource: https://www.anthropic.com/research/demystifying-evals-for-ai-agents
     title: Demystifying evals for AI agents
     author: organization:anthropic
   - id: anthropic-agent-containment
-    resource: https://www.anthropic.com/engineering/how-we-contain-claude
+    resource: https://www.anthropic.com/research/how-we-contain-claude
     title: How we contain Claude across products
     author: organization:anthropic
   - id: anthropic-prompt-injection
@@ -35,8 +35,8 @@ sources:
     title: Best practices for Claude Code
     author: organization:anthropic
   - id: openai-agent-safety
-    resource: https://developers.openai.com/api/docs/guides/agent-builder-safety
-    title: Safety in building agents
+    resource: https://developers.openai.com/api/docs/guides/agents/guardrails-approvals
+    title: Guardrails and human review
     author: organization:openai
   - id: openai-evaluation
     resource: https://developers.openai.com/api/docs/guides/evaluation-best-practices
@@ -481,12 +481,12 @@ Compliant: The suite includes real successes, failures, refusals, ambiguous inpu
 
 ## Sources
 
-- Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), December 19, 2024. Reviewed August 13, 2026. Anthropic notes that its tooling discussion has changed since publication; this standard relies on the architectural principles and revalidates current product behavior separately.
-- Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), January 9, 2026. Reviewed August 13, 2026.
-- Anthropic, [How we contain Claude across products](https://www.anthropic.com/engineering/how-we-contain-claude). Reviewed August 13, 2026.
+- Anthropic, [Building effective agents](https://www.anthropic.com/research/building-effective-agents), December 19, 2024. Reviewed August 13, 2026. Anthropic notes that its tooling discussion has changed since publication; this standard relies on the architectural principles and revalidates current product behavior separately.
+- Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), January 9, 2026. Reviewed August 13, 2026.
+- Anthropic, [How we contain Claude across products](https://www.anthropic.com/research/how-we-contain-claude). Reviewed August 13, 2026.
 - Anthropic, [Mitigating the risk of prompt injections in browser use](https://www.anthropic.com/research/prompt-injection-defenses), November 24, 2025. Reviewed August 13, 2026.
 - Anthropic, [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices). Reviewed August 13, 2026.
-- OpenAI, [Safety in building agents](https://developers.openai.com/api/docs/guides/agent-builder-safety). Reviewed August 13, 2026. The page marks Agent Builder as deprecated, so this standard adopts its general threat and control guidance rather than its product-specific workflow.
+- OpenAI, [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals). Reviewed December 3, 2026. Agent Builder shut down on November 30, 2026; this standard uses the Agents SDK guardrail and approval guidance.
 - OpenAI, [Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices). Reviewed August 13, 2026.
 - OpenAI, [Agents SDK](https://developers.openai.com/api/docs/guides/agents). Reviewed August 13, 2026.
 - OpenAI, [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md). Reviewed August 13, 2026.

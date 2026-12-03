@@ -1,16 +1,16 @@
 version: 1
 integration: neon
-reviewed_on: 2026-08-17
+reviewed_on: 2026-12-03
 scope: Connection strategy, pooling, branches, migrations, and recovery for Neon Postgres.
 freshness:
   cadence_days: 92
-  next_review: 2026-11-17
+  next_review: 2027-03-05
   event_triggers: [Neon platform change, database driver change, migration or recovery incident]
 sources:
   - { id: NEON-SRC-CONNECT, title: Connect from any application, url: "https://neon.com/docs/connect/connect-from-any-app", topic: connection strings and drivers, authority: provider_documentation, volatility: medium }
   - { id: NEON-SRC-POOL, title: Connection pooling, url: "https://neon.com/docs/connect/connection-pooling", topic: pooled connections, authority: provider_documentation, volatility: medium }
   - { id: NEON-SRC-BRANCH, title: Branching, url: "https://neon.com/docs/introduction/branching", topic: isolated database branches, authority: provider_documentation, volatility: medium }
-  - { id: NEON-SRC-RESTORE, title: Branch restore, url: "https://neon.com/docs/introduction/branch-restore", topic: point-in-time recovery, authority: provider_documentation, volatility: high }
+  - { id: NEON-SRC-RESTORE, title: Branch restore, url: "https://neon.com/docs/postgres/backup-restore/branch-restore", topic: point-in-time recovery, authority: provider_documentation, volatility: high }
   - { id: NEON-SRC-AUTOSCALE, title: Autoscaling, url: "https://neon.com/docs/introduction/autoscaling", topic: compute bounds and scaling, authority: provider_documentation, volatility: high }
   - { id: NEON-SRC-IP, title: IP Allow, url: "https://neon.com/docs/introduction/ip-allow", topic: network access restrictions, authority: provider_documentation, volatility: high }
   - { id: NEON-SRC-EGRESS, title: Network transfer, url: "https://neon.com/docs/introduction/network-transfer", topic: database egress measurement and cost, authority: provider_documentation, volatility: high }
