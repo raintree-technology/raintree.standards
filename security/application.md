@@ -43,8 +43,8 @@ sources:
     title: How we contain Claude across products
     author: organization:anthropic
   - id: openai-agent-safety
-    resource: https://developers.openai.com/api/docs/guides/agent-builder-safety
-    title: Safety in building agents
+    resource: https://developers.openai.com/api/docs/guides/agents/guardrails-approvals#protect-data-across-workflow-steps
+    title: Guardrails and human review
     author: organization:openai
 ---
 
@@ -420,4 +420,4 @@ Compliant: The credential is revoked, dependent systems receive a new scoped val
 - OWASP Foundation, [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/). Reviewed August 13, 2026. Relevant implementation references include Authentication, Session Management, Authorization, Input Validation, Cross-Site Request Forgery Prevention, File Upload, Server-Side Request Forgery Prevention, Cryptographic Storage, Secrets Management, and Logging.
 - Anthropic, [Mitigating the risk of prompt injections in browser use](https://www.anthropic.com/research/prompt-injection-defenses), November 24, 2025. Reviewed August 13, 2026.
 - Anthropic, [How we contain Claude across products](https://www.anthropic.com/engineering/how-we-contain-claude). Reviewed August 13, 2026.
-- OpenAI, [Safety in building agents](https://developers.openai.com/api/docs/guides/agent-builder-safety). Reviewed August 13, 2026.
+- OpenAI, [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals#protect-data-across-workflow-steps). Reviewed December 3, 2026. Replaces the Agent Builder safety guide, retired when Agent Builder shut down on November 30, 2026.

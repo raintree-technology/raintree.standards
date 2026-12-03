@@ -51,7 +51,7 @@ Renewed integration bundles: `cloudflare`, `google-search-console`, `neon`, `pla
 
 ## Outside this batch
 
-`foundations/user-trust.md` (`FND-TRUST`) and `security/application.md` (`SECURITY-APPLICATION`) still cite the retired OpenAI agent safety page. They were not due for review and were not changed.
+`foundations/user-trust.md` (`FND-TRUST`) and `security/application.md` (`SECURITY-APPLICATION`) still cite the retired OpenAI agent safety page. They were not due for review and were not changed in this batch. A follow-up change on December 3, 2026 replaced that citation in both with the guardrails and human review guide.
 
 ## Human review still required
 

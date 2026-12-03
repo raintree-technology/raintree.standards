@@ -34,8 +34,8 @@ sources:
     title: Trustworthy agents in practice
     author: organization:anthropic
   - id: openai-agent-safety
-    resource: https://developers.openai.com/api/docs/guides/agent-builder-safety
-    title: Safety in building agents
+    resource: https://developers.openai.com/api/docs/guides/agents/guardrails-approvals#protect-data-across-workflow-steps
+    title: Guardrails and human review
     author: organization:openai
 ---
 
@@ -235,4 +235,4 @@ Compliant: “Accept all” and “Reject nonessential” are available at the s
 - World Wide Web Consortium, [Privacy Principles](https://www.w3.org/TR/privacy-principles/), May 15, 2025. Reviewed August 13, 2026.
 - Federal Trade Commission, [FTC report shows rise in sophisticated dark patterns designed to trick and trap consumers](https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers), September 15, 2022. Reviewed August 13, 2026.
 - Anthropic, [Trustworthy agents in practice](https://www.anthropic.com/research/trustworthy-agents). Reviewed August 13, 2026.
-- OpenAI, [Safety in building agents](https://developers.openai.com/api/docs/guides/agent-builder-safety). Reviewed August 13, 2026.
+- OpenAI, [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals#protect-data-across-workflow-steps). Reviewed December 3, 2026. Replaces the Agent Builder safety guide, retired when Agent Builder shut down on November 30, 2026.
