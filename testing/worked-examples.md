@@ -18,7 +18,7 @@ The pre-reference structural baseline required searching the 25-rule standard an
 
 ## Example 1 — Public website with oversized smoke suites
 
-**Repository:** `/Users/mb1/Code/websites`
+**Repository:** a private website monorepo
 
 **Observed shape:** The Raintree site has a 1,200-plus-line browser command named `agent-browser-smoke.ts`. It checks browser behavior, sitemap and media responses, layout and runtime paths, content and metadata-related behavior, and application startup. The Zachary site routes both runtime SEO audit and E2E through `scripts/smoke-test.ts`, which performs broad route, metadata, redirect, and response checks. Narrow unit and contract-style tests already exist for metadata, analytics, sitemap, redirects, robots, content, and other static behavior.
 
@@ -42,7 +42,7 @@ The pre-reference structural baseline required searching the 25-rule standard an
 
 ## Example 2 — Service and static-data API
 
-**Repository:** `/Users/mb1/Code/raintree/buildergraph`
+**Repository:** a private service and static-data API
 
 **Observed shape:** The root check runs TypeScript validation, Vitest, static-data validation, and a web check. The test suite protects stable lowercase shards, grouping, and duplicate public identities. Separate commands build, validate, and release-check generated static intelligence. Repository instructions restrict public data, outbound GitHub enrichment, secrets, pagination, and rate limiting.
 
@@ -67,7 +67,7 @@ The pre-reference structural baseline required searching the 25-rule standard an
 
 ## Example 3 — Data reconciliation and generated documents
 
-**Repository:** `/Users/mb1/Code/personal/jobs`
+**Repository:** a private data-reconciliation repository
 
 **Observed shape:** Python tests cover historical/new record compatibility, artifact hashes, dashboard reconciliation, persistent decisions, source deduplication, banned claims, output geometry, links, archives, and registered artifacts. Separate check commands reconcile journals, tracker state, and cleaned data. The repository produces generated documents and maintains historical state rather than a deployed service.
 
