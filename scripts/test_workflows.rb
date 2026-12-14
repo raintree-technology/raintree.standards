@@ -25,12 +25,13 @@ end
 
 # The repository sets allowed_actions to "selected" with github_owned_allowed
 # true, so actions/* are permitted and everything else must appear in the
-# allowlist. Mirroring the non-GitHub entries here means adding an action is a
-# deliberate step rather than something discovered from a startup failure.
+# allowlist. GitHub permits exact commits, not action names, so the commits are
+# mirrored here too. A version bump fails this check until the new commit is on
+# the live allowlist and in this list.
 # Read the live policy with:
 #   gh api repos/OWNER/REPO/actions/permissions/selected-actions
 ALLOWED_NON_GITHUB_ACTIONS = %w[
-  jdx/mise-action
+  jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca
 ].freeze
 
 # sha_pinning_required is true for this repository.
@@ -115,9 +116,9 @@ workflows.each do |path|
           "#{location}: #{action} has no version comment beside its SHA")
 
     checks += 1
-    permitted = action.start_with?("actions/") || ALLOWED_NON_GITHUB_ACTIONS.include?(action)
+    permitted = action.start_with?("actions/") || ALLOWED_NON_GITHUB_ACTIONS.include?(reference)
     check(failures, permitted,
-          "#{location}: #{action} is not in this repository's actions allowlist, so the workflow would fail at startup")
+          "#{location}: #{reference} is not in this repository's actions allowlist, so the workflow would fail at startup")
   end
 end
 

@@ -61,7 +61,7 @@ outage.
 Local linting cannot detect this failure because the allowlist belongs to the GitHub
 repository settings, not the workflow file.
 
-Before adding an action, check the policy and add the action to `ALLOWED_NON_GITHUB_ACTIONS` in [`scripts/test_workflows.rb`](scripts/test_workflows.rb):
+Before adding or upgrading an action, check the policy, confirm the exact commit is on the live allowlist, and add `action@commit` to `ALLOWED_NON_GITHUB_ACTIONS` in [`scripts/test_workflows.rb`](scripts/test_workflows.rb):
 
 ```
 gh api repos/raintree-technology/raintree.standards/actions/permissions/selected-actions
