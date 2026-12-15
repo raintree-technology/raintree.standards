@@ -6,13 +6,13 @@ type: profile
 status: draft
 governance_status: draft
 owners: [marketing, product, growth, analytics, legal]
-last_reviewed: 2026-08-13
-review_by: 2026-11-13
-stale_after: 2026-11-13
+last_reviewed: 2026-12-14
+review_by: 2027-03-14
+stale_after: 2027-03-14
 applies_to: [marketing-lifecycle, campaign, conversion-flow]
 tags: [profile, marketing, lifecycle]
 depends_on: [MARKETING-LIFECYCLE, FND-EVIDENCE, FND-TRUST, PRIVACY-DATA, ANALYTICS-MEASUREMENT, AGENT-VERIFICATION]
-generated: { by: codex/gpt-5, at: "2026-08-13T20:57:53Z" }
+generated: { by: claude/opus-5.5, at: "2026-12-14T16:00:00-08:00" }
 ---
 
 # Marketing lifecycle profile
@@ -35,9 +35,13 @@ The front-matter `depends_on` list is the authoritative machine-readable route. 
 - Public acquisition or content page → `PROFILE-PUBLIC-WEB-PAGE`
 - Experiment or controlled comparison → `PROFILE-GROWTH-EXPERIMENT`
 - Interface or product-flow change → `PROFILE-UI-FEATURE`
+- New or changed public terms, privacy or cookie notice, assent, recurring offer, trial conversion, or cancellation term → `PROFILE-LEGAL-DOCUMENT`
+- Product portfolio, open-source index, repository landing page, or public project profile → `MARKETING-PROJECT-SHOWCASE`
+- Advertising, analytics, attribution, or other third-party SDK, tag, or pixel added or reconfigured → `ENGINEERING-TOOL-TELEMETRY`
 - Google Analytics 4 implementation → `PLAYBOOK-GA4`
 - Search Console operation → `PLAYBOOK-GSC`
 - Resend email delivery, sender, domain, or webhook change → `PLAYBOOK-RESEND`
+- Another material marketing, messaging, or analytics platform without a named playbook → `INTEGRATIONS-VENDOR`, current official provider documentation, and a recorded library gap
 - Database or audience pipeline change → `DATA-DATABASE` and `DATA-QUALITY`
 - Model-generated content, targeting, or agent execution → `PROFILE-AGENTIC-SYSTEM`
 - Paid media, outreach, public engagement, sales operations, app-store, media-production, referral, or distribution work → `PROFILE-SPECIALIST-MARKETING`

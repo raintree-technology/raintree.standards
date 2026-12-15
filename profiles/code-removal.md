@@ -7,13 +7,13 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [engineering]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-14
+review_by: 2027-03-14
+stale_after: 2027-03-14
 applies_to: [code-removal, dead-code-removal, dependency-cleanup]
 tags: [profile, engineering, cleanup]
 depends_on: [ENGINEERING-CODE-REMOVAL, FND-CHANGE, AGENT-VERIFICATION]
-generated: { by: codex/gpt-5, at: "2026-08-17T08:39:18Z" }
+generated: { by: claude/opus-5.5, at: "2026-12-14T16:00:00-08:00" }
 ---
 
 # Code removal profile
@@ -30,6 +30,8 @@ The front-matter `depends_on` list is the authoritative machine-readable route. 
 
 ## Conditional standards
 
+- Software implementation, bug fix, refactor, or test-suite change → `PROFILE-SOFTWARE-CHANGE`
+- Analyzer or other external tool added, upgraded, or reconfigured for the cleanup, or a telemetry opt-out affected by the removal → `ENGINEERING-TOOL-TELEMETRY`
 - TypeScript or JavaScript cleanup in a Raintree-owned repository → `ENGINEERING-JS-QUALITY`
 - Removal changes a public API, SDK, library contract, command interface, webhook, or service route → `PROFILE-SERVICE-API`
 - Removal changes user-visible behavior → `PROFILE-PRODUCT-FEATURE`

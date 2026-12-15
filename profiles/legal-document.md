@@ -7,9 +7,9 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [legal, privacy, standards]
-last_reviewed: 2026-08-17
-review_by: 2026-11-17
-stale_after: 2026-11-17
+last_reviewed: 2026-12-14
+review_by: 2027-03-14
+stale_after: 2027-03-14
 applies_to: [legal-document, terms-of-service, privacy-notice, cookie-notice, data-processing-addendum, acceptable-use-policy]
 tags: [profile, legal, privacy]
 depends_on: [LEGAL-PUBLISHED-TERMS, PRIVACY-DATA, FND-TRUST, FND-EVIDENCE, FND-ACCESSIBILITY, WRITING-FUNCTIONAL, AGENT-VERIFICATION]
