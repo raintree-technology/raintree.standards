@@ -12,6 +12,7 @@ require_relative "json_schema"
 require_relative "markdown"
 require_relative "paths"
 require_relative "review_dates"
+require_relative "rule_parser"
 require_relative "yaml_source"
 
 module Standards
@@ -53,7 +54,7 @@ module Standards
     UNGOVERNED_PREFIXES = %w[templates/ plugin/ skills/].freeze
     RESERVED_BASENAMES = %w[README.md index.md log.md].freeze
     DOCUMENT_ID_PATTERN = /\A[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\z/
-    RULE_HEADING_PATTERN = /^### ((?:[A-Z][A-Z0-9]*-)+\d{3})\s+—\s+.+$/
+    RULE_HEADING_PATTERN = RuleParser::RULE_HEADING_PATTERN
     GOVERNED_REFERENCE_PATTERN = /`([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)`/
     # OKF actor convention: `human:name`, `process:name`, or `vendor/model`.
     ACTOR_PATTERN = %r{\A(?:human:[^\s]+|process:[^\s]+|[^\s:/]+/[^\s/]+)\z}
@@ -404,13 +405,11 @@ module Standards
         @findings.add_unless(document.heading?(2, heading), "#{relative}: missing ## #{heading}")
       end
 
-      content = document.content
-      headings = content.to_enum(:scan, RULE_HEADING_PATTERN).map { Regexp.last_match }
-      structure = Markdown.mask_fences(content)
-      @findings.add("#{relative}: no governed rules") if headings.empty?
+      rules = RuleParser.rules(document.content)
+      @findings.add("#{relative}: no governed rules") if rules.empty?
 
-      headings.each_with_index do |heading, index|
-        rule_id = heading[1]
+      rules.each do |rule|
+        rule_id = rule.id
         if @rule_ids.key?(rule_id)
           @findings.add("Duplicate rule ID #{rule_id}: #{@rule_ids[rule_id]} and #{relative}")
         else
@@ -420,15 +419,8 @@ module Standards
           @findings.add("#{relative}: rule #{rule_id} does not match document ID #{metadata['id']}")
         end
 
-        # A rule ends at the next rule or the next section, whichever is first.
-        # Otherwise a section between two rules would count as rule content.
-        block_start = heading.end(0)
-        block_end = [headings[index + 1]&.begin(0), structure.index(/^## /, block_start), content.length].compact.min
-        block = content[block_start...block_end]
-
-        check_rule_labels(block, relative, rule_id)
-        level = block[/\*\*Level:\*\*\s*([^\n]+)/, 1]&.rstrip
-        @findings.add_unless(RULE_LEVELS.include?(level), "#{relative}: #{rule_id} has invalid level #{level}")
+        check_rule_labels(rule.block, relative, rule_id)
+        @findings.add_unless(RULE_LEVELS.include?(rule.level), "#{relative}: #{rule_id} has invalid level #{rule.level}")
       end
     end
 

@@ -10,6 +10,7 @@ require_relative "findings"
 require_relative "input_limits"
 require_relative "markdown"
 require_relative "paths"
+require_relative "rule_parser"
 
 module Standards
   # Compares the working tree with a git base and flags changes that a single
@@ -28,7 +29,7 @@ module Standards
     class GitError < StandardError; end
     class UnknownBase < GitError; end
 
-    RULE_HEADING = /^### ((?:[A-Z][A-Z0-9]*-)+\d{3})\s+—\s+(.+?)\s*$/
+    RULE_HEADING = RuleParser::RULE_HEADING_PATTERN
     ID_TOKEN = /(?<![A-Za-z0-9-])[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?![A-Za-z0-9-])/
 
     # Every other level change is weaker, reverses direction, or depends on
@@ -79,15 +80,12 @@ module Standards
         return unless governed
 
         @documents[name] = { path: path, status: metadata["governance_status"].to_s }
-        read_rules(path, Markdown.mask_hidden(content))
+        read_rules(path, content)
       end
 
       def read_rules(path, body)
-        headings = body.to_enum(:scan, RULE_HEADING).map { Regexp.last_match }
-        headings.each_with_index do |heading, index|
-          block = body[heading.end(0)...(headings[index + 1]&.begin(0) || body.length)]
-          level = block[/\*\*Level:\*\*\s*([^\n]+)/, 1].to_s.strip
-          @rules[heading[1]] = Rule.new(id: heading[1], title: heading[2], level: level, path: path)
+        RuleParser.rules(body).each do |rule|
+          @rules[rule.id] = Rule.new(id: rule.id, title: rule.title, level: rule.level.to_s, path: path)
         end
       end
 
