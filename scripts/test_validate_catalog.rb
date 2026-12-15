@@ -323,11 +323,10 @@ expire_source_review = lambda do |root|
     record["next_review"] = expired_on
   end
 end
-suite.accepts("expired source review only warns", "WARNING: source-register.yaml:", &expire_source_review)
-suite.accepts("expired source review is named", "source review expired on #{expired_on}", &expire_source_review)
+suite.accepts("expired source review only warns", "source review expired on #{expired_on}", &expire_source_review)
 suite.rejects("expired source review blocks a release", "source review expired on #{expired_on}", argv: ["--release"], &expire_source_review)
 
-suite.accepts("expired document review only warns", "WARNING: #{'foundations'}") do |root|
+suite.accepts("expired document review only warns", "document review expired on #{expired_on}") do |root|
   TestSupport.edit_front_matter(sample_document(root)) do |metadata|
     metadata["review_by"] = expired_on
     metadata["stale_after"] = expired_on + 0

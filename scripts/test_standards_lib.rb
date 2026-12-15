@@ -393,6 +393,20 @@ Dir.mktmpdir("standards-empty-") do |root|
          validator.findings.to_a.include?("Missing catalog.yaml"), true)
 end
 
+# -- warnings ----------------------------------------------------------------
+
+# Validator tests run both locally and under GitHub Actions, so the format of a
+# warning is covered here once, for both environments.
+[[nil, "WARNING: a\nb%\n"], ["true", "::warning::a%0Ab%25\n"]].each do |actions, printed|
+  checks += 1
+  previous = ENV["GITHUB_ACTIONS"]
+  ENV["GITHUB_ACTIONS"] = actions
+  buffer = StringIO.new
+  Standards::CLI.warning("a\nb%", io: buffer)
+  ENV["GITHUB_ACTIONS"] = previous
+  expect(failures, "warning format with GITHUB_ACTIONS=#{actions.inspect}", buffer.string, printed)
+end
+
 # -- review dates ------------------------------------------------------------
 
 # Expiry depends on the injected date, not the wall clock. Fixture dates are set
