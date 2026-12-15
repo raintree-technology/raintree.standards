@@ -31,7 +31,7 @@ end
 # Read the live policy with:
 #   gh api repos/OWNER/REPO/actions/permissions/selected-actions
 ALLOWED_NON_GITHUB_ACTIONS = %w[
-  jdx/mise-action@2d8d4cafcbd33be2ea37d2b6f5ad595363d1f1ca
+  jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca
 ].freeze
 
 # sha_pinning_required is true for this repository.
