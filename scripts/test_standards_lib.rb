@@ -354,6 +354,31 @@ rescue Standards::JsonSchema::UnsupportedKeyword
 end
 expect(failures, "a remote $ref raises rather than being skipped", raised, true)
 
+# -- Markdown anchors --------------------------------------------------------
+
+# Expected values follow GitHub's rendering.
+{
+  "Requirement levels" => "requirement-levels",
+  "API-ONE-001 — Keep it" => "api-one-001--keep-it",
+  "Suggested `design.md` structure" => "suggested-designmd-structure",
+  "What's new? (v1.2)" => "whats-new-v12",
+  "Use [the *guide*](guide.md)" => "use-the-guide",
+  "Keep snake_case and _drop this_" => "keep-snake_case-and-drop-this",
+  "Café & bar" => "café--bar"
+}.each do |heading, anchor|
+  checks += 1
+  expect(failures, "slug of #{heading.inspect}", Standards::Markdown.slug(heading), anchor)
+end
+
+checks += 1
+expect(failures, "repeated headings are numbered and never collide",
+       Standards::Markdown.anchors("# A\n## A\n## A 1\n## A\n"), %w[a a-1 a-1-1 a-2])
+
+checks += 1
+expect(failures, "only rendered headings and explicit anchors count",
+       Standards::Markdown.anchors("---\ntitle: x\n---\n\n# Real #\n\n```sh\n# no\n```\n<!--\n## no\n-->\nSetext\n---\n<a id=\"kept\"></a>\n"),
+       %w[real setext kept])
+
 # -- CatalogValidator on a synthetic root ------------------------------------
 
 # An empty root must not report success. Before the glob fix, a root the globs

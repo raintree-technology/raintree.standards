@@ -2,11 +2,13 @@
 
 require "date"
 require "time"
+require "uri"
 
 require_relative "document"
 require_relative "findings"
 require_relative "input_limits"
 require_relative "json_schema"
+require_relative "markdown"
 require_relative "paths"
 require_relative "yaml_source"
 
@@ -42,6 +44,11 @@ module Standards
     RULE_LABELS = ["Level", "Applies when", "Why", "Verify", "Exceptions"].freeze
     STANDARD_HEADINGS = %w[Guidance Examples Sources].freeze
     PROFILE_HEADINGS = ["Required standards", "Conditional standards", "Completion evidence"].freeze
+    # A label counts as filled only when something readable follows it, so a bare
+    # list marker or an HTML comment does not.
+    RULE_LABEL_PATTERN = /\*\*(#{RULE_LABELS.map { |label| Regexp.escape(label) }.join('|')}):\*\*/
+    # Placeholders and installed skills are not governed documents.
+    UNGOVERNED_PREFIXES = %w[templates/ plugin/ skills/].freeze
     RESERVED_BASENAMES = %w[README.md index.md log.md].freeze
     DOCUMENT_ID_PATTERN = /\A[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\z/
     RULE_HEADING_PATTERN = /^### ((?:[A-Z][A-Z0-9]*-)+\d{3})\s+—\s+.+$/
@@ -60,6 +67,7 @@ module Standards
       @documents = {}
       @ids = {}
       @rule_ids = {}
+      @anchors = {}
       @markdown_count = 0
       @document_count = 0
       @rule_count = 0
@@ -381,6 +389,7 @@ module Standards
 
       content = document.content
       headings = content.to_enum(:scan, RULE_HEADING_PATTERN).map { Regexp.last_match }
+      structure = Markdown.mask_fences(content)
       @findings.add("#{relative}: no governed rules") if headings.empty?
 
       headings.each_with_index do |heading, index|
@@ -394,19 +403,30 @@ module Standards
           @findings.add("#{relative}: rule #{rule_id} does not match document ID #{metadata['id']}")
         end
 
+        # A rule ends at the next rule or the next section, whichever is first.
+        # Otherwise a section between two rules would count as rule content.
         block_start = heading.end(0)
-        block_end = if index + 1 < headings.length
-                      headings[index + 1].begin(0)
-                    else
-                      content.index(/^## /, block_start) || content.length
-                    end
+        block_end = [headings[index + 1]&.begin(0), structure.index(/^## /, block_start), content.length].compact.min
         block = content[block_start...block_end]
 
-        RULE_LABELS.each do |label|
-          @findings.add_unless(block.match?(/\*\*#{Regexp.escape(label)}:\*\*/), "#{relative}: #{rule_id} missing #{label}")
-        end
+        check_rule_labels(block, relative, rule_id)
         level = block[/\*\*Level:\*\*\s*([^\n]+)/, 1]&.rstrip
         @findings.add_unless(RULE_LEVELS.include?(level), "#{relative}: #{rule_id} has invalid level #{level}")
+      end
+    end
+
+    def check_rule_labels(block, relative, rule_id)
+      labels = block.to_enum(:scan, RULE_LABEL_PATTERN).map { Regexp.last_match }
+      RULE_LABELS.each do |label|
+        position = labels.index { |match| match[1] == label }
+        if position.nil?
+          @findings.add("#{relative}: #{rule_id} missing #{label}")
+          next
+        end
+
+        value = block[labels[position].end(0)...(labels[position + 1]&.begin(0) || block.length)]
+        visible = value.gsub(/<!--.*?-->/m, "")
+        @findings.add_unless(visible.match?(/[[:alnum:]]/), "#{relative}: #{rule_id} has empty #{label}")
       end
     end
 
@@ -601,6 +621,21 @@ module Standards
 
       check_verification(relative, metadata, generated_by)
       check_source_ids(relative, metadata)
+      check_catalogued(relative, metadata)
+    end
+
+    # A document that declares a governed ID and type but has no catalog entry
+    # would otherwise skip every governed check while looking authoritative.
+    def check_catalogued(relative, metadata)
+      type = metadata["type"].to_s.downcase
+      return if metadata["id"].to_s.empty? || !DOCUMENT_TYPES.include?(type)
+      return if relative.start_with?(*UNGOVERNED_PREFIXES)
+
+      # A decision has no catalog section of its own, so any entry will do.
+      catalogued = SECTION_TYPES.value?(type) ? @entries : @entries + @sections.fetch("governance")
+      return if catalogued.any? { |entry| entry["path"] == relative }
+
+      @findings.add("#{relative}: governed #{type} #{metadata['id']} is missing from catalog.yaml")
     end
 
     def check_verification(relative, metadata, generated_by)
@@ -639,10 +674,15 @@ module Standards
 
     def check_links(content, relative)
       content.scan(/\[[^\]]+\]\(([^)]+)\)/).flatten.each do |raw|
-        target = raw.strip.sub(/\A</, "").sub(/>\z/, "").split(/[?#]/, 2).first.to_s
-        next if target.empty? || target.start_with?("#") || target.match?(%r{\A[a-z][a-z0-9+.-]*:}i)
+        location, fragment = raw.strip.sub(/\A</, "").sub(/>\z/, "").split("#", 2)
+        target = location.to_s.split("?", 2).first.to_s
+        next if target.match?(%r{\A[a-z][a-z0-9+.-]*:}i)
 
-        resolved = if target.start_with?("/")
+        resolved = if target.empty?
+                     next if fragment.to_s.empty?
+
+                     File.join(@root, relative)
+                   elsif target.start_with?("/")
                      Paths.resolve(@root, target.delete_prefix("/"))
                    else
                      Paths.resolve(@root, File.join(File.dirname(relative), target))
@@ -654,7 +694,19 @@ module Standards
         end
 
         resolved = File.join(resolved, "index.md") if target.end_with?("/")
-        @findings.add_unless(File.file?(resolved), "Broken Markdown link in #{relative}: #{raw}")
+        unless File.file?(resolved)
+          @findings.add("Broken Markdown link in #{relative}: #{raw}")
+          next
+        end
+        next if fragment.to_s.empty? || File.extname(resolved) != ".md"
+
+        anchors = @anchors[resolved] ||= Markdown.anchors(File.read(resolved))
+        @findings.add_unless(
+          anchors.include?(URI.decode_www_form_component(fragment.gsub("+", "%2B"))),
+          "Broken Markdown anchor in #{relative}: #{raw}"
+        )
+      rescue ArgumentError
+        @findings.add("Broken Markdown anchor in #{relative}: #{raw}")
       end
     end
 

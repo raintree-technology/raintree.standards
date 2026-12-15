@@ -359,8 +359,217 @@ suite.rejects("Markdown file without front matter", "missing OKF YAML front matt
   File.write(File.join(root, "orphan.md"), "# No front matter here\n")
 end
 
+# -- rule content, catalog membership, and anchors ----------------------------
+
+def edit_body(path)
+  content = File.read(path)
+  edited = yield(content.dup)
+  raise TestSupport::FixtureError, "#{path}: mutation changed nothing" if edited == content
+
+  File.write(path, edited)
+end
+
+Standards::CatalogValidator::RULE_LABELS.each do |label|
+  # Emptied up to the next label, so the case covers one-line and multi-line values.
+  suite.rejects("empty #{label}", label == "Level" ? "invalid level" : "has empty #{label}") do |root|
+    edit_body(sample_document(root)) do |content|
+      content.sub(/(\*\*#{Regexp.escape(label)}:\*\*).*?(?=\n\*\*[A-Z][a-z ]+:\*\*|\n\#{2,3} )/m, "\\1\n")
+    end
+  end
+end
+
+suite.rejects("Verify holding only an empty bullet and a comment", "has empty Verify") do |root|
+  edit_body(sample_document(root)) do |content|
+    content.sub(/(\*\*Verify:\*\*).*?(?=\n\*\*Exceptions:\*\*)/m, "\\1\n\n- <!-- later -->\n")
+  end
+end
+
+suite.rejects("governed document missing from the catalog", "is missing from catalog.yaml") do |root|
+  entry = TestSupport.first_entry(root, "patterns")
+  TestSupport.edit_yaml(catalog(root)) { |document| document["patterns"].reject! { |row| row["id"] == entry["id"] } }
+end
+
+suite.rejects("governed document listed only under governance", "is missing from catalog.yaml") do |root|
+  entry = TestSupport.first_entry(root, "patterns")
+  TestSupport.edit_yaml(catalog(root)) do |document|
+    document["patterns"].reject! { |row| row["id"] == entry["id"] }
+    document["governance"] << entry
+  end
+end
+
+suite.rejects("anchor that no heading produces", "Broken Markdown anchor in coverage.md: governance/authority.md#absent") do |root|
+  edit_body(File.join(root, "coverage.md")) { |content| "#{content}\n[gone](governance/authority.md#absent)\n" }
+end
+
+suite.rejects("same-page anchor that no heading produces", "Broken Markdown anchor in coverage.md: #absent") do |root|
+  edit_body(File.join(root, "coverage.md")) { |content| "#{content}\n[gone](#absent)\n" }
+end
+
+suite.rejects("anchor past the last repeated heading", "Broken Markdown anchor in coverage.md: #twice-2") do |root|
+  edit_body(File.join(root, "coverage.md")) { |content| "#{content}\n## Twice\n\n## Twice\n\n[gone](#twice-2)\n" }
+end
+
+suite.accepts("anchors that resolve, including a repeated heading") do |root|
+  edit_body(File.join(root, "coverage.md")) do |content|
+    "#{content}\n## Twice\n\n## Twice\n\n[one](#twice) [two](#twice-1) [levels](governance/authority.md#requirement-levels)\n"
+  end
+end
+
+# -- comparison with a git base ------------------------------------------------
+
+# A small repository with real history: X-ONE-003 was retired before the base.
+module RuleHistory
+  DOCUMENT = "engineering/one.md"
+  ENVIRONMENT = {
+    "GIT_CONFIG_GLOBAL" => File::NULL, "GIT_CONFIG_NOSYSTEM" => "1",
+    "GIT_AUTHOR_NAME" => "Fixture", "GIT_AUTHOR_EMAIL" => "fixture@example.invalid",
+    "GIT_COMMITTER_NAME" => "Fixture", "GIT_COMMITTER_EMAIL" => "fixture@example.invalid"
+  }.freeze
+
+  def self.rule(number, title, level)
+    "### X-ONE-#{number} — #{title}\n\n**Level:** #{level}\n\n**Verify:** Look.\n\n"
+  end
+
+  def self.prepare(root)
+    FileUtils.mkdir_p(File.join(root, "engineering"))
+    File.write(File.join(root, "CHANGELOG.md"), "# Changelog\n\n## Unreleased\n\n- Earlier work on `X-ONE-002`.\n\n## 1.0.0\n\n- `X-ONE-001` arrived.\n")
+    write(root, rule("001", "First", "required") + rule("002", "Second", "recommended") + rule("003", "Third", "required"))
+    git(root, "init", "--quiet", "--initial-branch=main")
+    commit(root)
+    write(root, rule("001", "First", "required") + rule("002", "Second", "recommended"))
+    commit(root)
+  end
+
+  def self.write(root, rules)
+    File.write(File.join(root, DOCUMENT), "---\nid: X-ONE\ntype: standard\ngovernance_status: draft\n---\n\n# One\n\n#{rules}")
+  end
+
+  def self.commit(root)
+    git(root, "add", "--all")
+    git(root, "commit", "--quiet", "--message", "fixture")
+  end
+
+  def self.git(root, *arguments)
+    output, status = Open3.capture2e(ENVIRONMENT, "git", "-C", root, *arguments)
+    raise TestSupport::FixtureError, "git #{arguments.first}: #{output}" unless status.success?
+  end
+
+  def self.edit(root, from, to)
+    path = File.join(root, DOCUMENT)
+    content = File.read(path)
+    raise TestSupport::FixtureError, "#{from.inspect} is not in the fixture" unless content.include?(from)
+
+    File.write(path, content.sub(from, to))
+  end
+
+  def self.explain(root, text)
+    path = File.join(root, "CHANGELOG.md")
+    File.write(path, File.read(path).sub("## Unreleased\n\n", "## Unreleased\n\n- #{text}\n\n"))
+  end
+end
+
+rule_changes = TestSupport::Suite.new(
+  "Rule changes",
+  validator: "check_rule_changes.rb",
+  root_env: "RULE_CHANGES_ROOT",
+  prepare: RuleHistory.method(:prepare)
+)
+base = %w[--base HEAD]
+
+rule_changes.accepts("no change", "0 need human review", argv: base)
+rule_changes.rejects_usage("missing base", "--base REF is required", [])
+rule_changes.rejects_usage("unknown base", "is not a commit", %w[--base absent])
+rule_changes.rejects_usage("base that looks like an option", "is not a commit", ["--base=--all"])
+
+rule_changes.accepts("stronger level and new rule", "0 need human review", argv: base) do |root|
+  RuleHistory.edit(root, "**Level:** recommended", "**Level:** required")
+  File.write(File.join(root, RuleHistory::DOCUMENT), RuleHistory.rule("004", "Fourth", "required"), mode: "a")
+end
+
+rule_changes.rejects("lowered level", "X-ONE-001 level was lowered or redirected from required to optional", argv: base) do |root|
+  RuleHistory.edit(root, "**Level:** required", "**Level:** optional")
+end
+
+rule_changes.accepts("lowered level with a changelog entry is still shown", "X-ONE-001 level was lowered", argv: base) do |root|
+  RuleHistory.edit(root, "**Level:** required", "**Level:** optional")
+  RuleHistory.explain(root, "Lowered `X-ONE-001` to optional.")
+end
+
+rule_changes.rejects("lowered level named only by an entry already on the base", "X-ONE-002 level was lowered", argv: base) do |root|
+  RuleHistory.edit(root, "**Level:** recommended", "**Level:** optional")
+end
+
+rule_changes.rejects("changelog entry that names a longer ID", "X-ONE-001 level was lowered", argv: base) do |root|
+  RuleHistory.edit(root, "**Level:** required", "**Level:** optional")
+  RuleHistory.explain(root, "Changed `X-ONE-0011` and X-ONE.")
+end
+
+rule_changes.rejects("removed rule", "rule X-ONE-002 was removed", argv: base) do |root|
+  RuleHistory.write(root, RuleHistory.rule("001", "First", "required"))
+end
+
+rule_changes.rejects("rule hidden in a code fence", "rule X-ONE-002 was removed", argv: base) do |root|
+  RuleHistory.write(root, "#{RuleHistory.rule('001', 'First', 'required')}```\n#{RuleHistory.rule('002', 'Second', 'recommended')}```\n")
+end
+
+rule_changes.rejects("removed document", "governed document X-ONE was removed", argv: base) do |root|
+  FileUtils.rm(File.join(root, RuleHistory::DOCUMENT))
+end
+
+rule_changes.rejects("ID kept for a different rule", "X-ONE-002 was retitled", argv: base) do |root|
+  RuleHistory.edit(root, "— Second", "— Something else")
+end
+
+rule_changes.rejects("retired ID reused, even with a changelog entry", "X-ONE-003 reuses a retired ID", argv: base) do |root|
+  File.write(File.join(root, RuleHistory::DOCUMENT), RuleHistory.rule("003", "Unrelated", "required"), mode: "a")
+  RuleHistory.explain(root, "Added `X-ONE-003`.")
+end
+
+rule_changes.accepts("removed rule restored with a changelog entry", "X-ONE-003 was restored", argv: base) do |root|
+  File.write(File.join(root, RuleHistory::DOCUMENT), RuleHistory.rule("003", "Third", "required"), mode: "a")
+  RuleHistory.explain(root, "Restored `X-ONE-003`.")
+end
+
+rule_changes.accepts("next lifecycle step", "0 need human review", argv: base) do |root|
+  RuleHistory.edit(root, "governance_status: draft", "governance_status: active")
+end
+
+rule_changes.rejects("lifecycle jump", "governance_status moved from draft to retired", argv: base) do |root|
+  RuleHistory.edit(root, "governance_status: draft", "governance_status: retired")
+end
+
+verified = "type: standard\nverified: { by: \"human:someone\", at: \"2026-01-01T00:00:00Z\" }"
+rule_changes.rejects("added human verification", "cannot confirm who recorded it", argv: base) do |root|
+  RuleHistory.edit(root, "type: standard", verified)
+end
+
+rule_changes.accepts("added human verification stays visible once explained", "cannot confirm who recorded it", argv: base) do |root|
+  RuleHistory.edit(root, "type: standard", verified)
+  RuleHistory.explain(root, "Recorded review of `X-ONE`.")
+end
+
+rule_changes.rejects("changed verification time", "2026-02-02", argv: base) do |root|
+  RuleHistory.edit(root, "type: standard", verified)
+  RuleHistory.commit(root)
+  RuleHistory.edit(root, "2026-01-01", "2026-02-02")
+end
+
+rule_changes.accepts("unchanged verification", "0 need human review", argv: base) do |root|
+  RuleHistory.edit(root, "type: standard", verified)
+  RuleHistory.commit(root)
+end
+
+# Work that lands on the base after a branch starts is not the branch's removal.
+rule_changes.accepts("base that moved ahead", "0 need human review", argv: %w[--base main]) do |root|
+  RuleHistory.git(root, "checkout", "--quiet", "-b", "topic")
+  RuleHistory.git(root, "checkout", "--quiet", "main")
+  File.write(File.join(root, RuleHistory::DOCUMENT), RuleHistory.rule("005", "Fifth", "required"), mode: "a")
+  RuleHistory.commit(root)
+  RuleHistory.git(root, "checkout", "--quiet", "topic")
+end
+
 # -- release gate ------------------------------------------------------------
 
 suite.accepts("release gate accepts a ready catalog", argv: ["--release"])
 
-exit(suite.run ? Standards::EXIT_SUCCESS : Standards::EXIT_INVALID)
+exit([suite, rule_changes].map(&:run).all? ? Standards::EXIT_SUCCESS : Standards::EXIT_INVALID)
