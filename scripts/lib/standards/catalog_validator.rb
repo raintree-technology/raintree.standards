@@ -7,9 +7,11 @@ require "uri"
 require_relative "document"
 require_relative "findings"
 require_relative "input_limits"
+require_relative "integration_validator"
 require_relative "json_schema"
 require_relative "markdown"
 require_relative "paths"
+require_relative "review_dates"
 require_relative "yaml_source"
 
 module Standards
@@ -56,7 +58,7 @@ module Standards
     # OKF actor convention: `human:name`, `process:name`, or `vendor/model`.
     ACTOR_PATTERN = %r{\A(?:human:[^\s]+|process:[^\s]+|[^\s:/]+/[^\s/]+)\z}
 
-    attr_reader :findings, :release_blockers, :markdown_count, :document_count, :rule_count
+    attr_reader :findings, :release_blockers, :reviews, :markdown_count, :document_count, :rule_count
 
     def initialize(root, release: false, today: Date.today)
       @root = File.expand_path(root)
@@ -64,6 +66,7 @@ module Standards
       @today = today
       @findings = Findings.new
       @release_blockers = Findings.new
+      @reviews = ReviewDates.new
       @documents = {}
       @ids = {}
       @rule_ids = {}
@@ -79,6 +82,11 @@ module Standards
 
     def valid?
       @findings.empty? && (!release? || @release_blockers.empty?)
+    end
+
+    # Passed review deadlines. They block only a release.
+    def warnings
+      @reviews.expired(@today)
     end
 
     def summary_lines
@@ -110,6 +118,7 @@ module Standards
       check_markdown_bundle
       check_directory_indexes
       check_root_index
+      check_release_freshness if release?
       self
     end
 
@@ -173,6 +182,14 @@ module Standards
       counts.each do |relative, count|
         @findings.add("catalog.yaml: duplicate path #{relative}") if count > 1
       end
+    end
+
+    # A release must not ship material whose review has lapsed. Integration
+    # source sets are included because a release publishes them too.
+    def check_release_freshness
+      integrations = IntegrationValidator.new(@root, today: @today).run
+      integrations.findings.each { |message| @release_blockers.add(message) }
+      (warnings + integrations.warnings).each { |message| @release_blockers.add(message) }
     end
 
     # -- governed documents --------------------------------------------------
@@ -539,9 +556,7 @@ module Standards
       reviewed_on = as_date(record["reviewed_on"])
       next_review = as_date(record["next_review"])
       @findings.add_unless(next_review > reviewed_on, "source-register.yaml: #{id} next_review must be after reviewed_on")
-      return unless @today > next_review
-
-      @findings.add("source-register.yaml: #{id} source review expired on #{record['next_review']}")
+      @reviews.add("source-register.yaml: #{id} source review", next_review)
     end
 
     # -- bundle-wide Markdown ------------------------------------------------
@@ -600,9 +615,14 @@ module Standards
         @findings.add("#{relative}: invalid OKF lifecycle status #{metadata['status']}")
       end
 
-      if metadata.key?("stale_after") && !iso_date?(metadata["stale_after"])
-        @findings.add("#{relative}: stale_after must be an ISO 8601 date")
+      deadlines = %w[review_by stale_after].filter_map do |field|
+        next unless metadata.key?(field)
+        next as_date(metadata[field]) if iso_date?(metadata[field])
+
+        @findings.add("#{relative}: #{field} must be an ISO 8601 date")
+        nil
       end
+      @reviews.add("#{relative}: document review", deadlines.min) unless deadlines.empty?
 
       generated = metadata["generated"]
       unless generated.is_a?(Hash)

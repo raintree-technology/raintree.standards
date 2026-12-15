@@ -13,7 +13,7 @@ options = Standards::CLI.parse(
   banner: "Usage: ruby scripts/validate_catalog.rb [options]",
   description: "Validates the OKF bundle, the governed catalog, and the source register."
 ) do |parser, parsed|
-  parser.on("--release", "Also check that the catalog is ready for a public release") do
+  parser.on("--release", "Also check release readiness, and fail on any expired review") do
     parsed[:release] = true
   end
 end
@@ -26,6 +26,9 @@ rescue Standards::JsonSchema::UnsupportedKeyword => e
   warn "schema: #{e.message}"
   exit Standards::EXIT_INVALID
 end
+
+# In a release check these are already blockers.
+validator.warnings.each { |message| Standards::CLI.warning(message) } unless validator.release?
 
 if validator.valid?
   puts validator.summary_lines

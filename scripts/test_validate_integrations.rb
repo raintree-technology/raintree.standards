@@ -389,7 +389,7 @@ end
 # -- freshness ---------------------------------------------------------------
 
 expired_on = Date.today - 1
-suite.rejects("expired source review", "official-source review expired on #{expired_on}") do |root|
+suite.accepts("expired source review only warns", "WARNING: integrations/google-search-console/sources.yaml: official-source review expired on #{expired_on}") do |root|
   TestSupport.edit_yaml(sources(root)) do |document|
     document["reviewed_on"] = expired_on - 30
     document["freshness"]["next_review"] = expired_on

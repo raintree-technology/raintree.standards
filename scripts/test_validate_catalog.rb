@@ -312,14 +312,50 @@ suite.rejects("invalid source review order", "next_review must be after reviewed
   end
 end
 
-# Dated relative to today rather than to a literal in the register, so the case
-# keeps testing expiry after the register is next reviewed.
+# Dated relative to today rather than to a literal in the register, so the cases
+# keep testing expiry after the register is next reviewed. An expired review is a
+# warning for ordinary runs and a blocker for a release.
 expired_on = Date.today - 1
-suite.rejects("expired source review", "source review expired on #{expired_on}") do |root|
+expire_source_review = lambda do |root|
   TestSupport.edit_yaml(register(root)) do |document|
     record = document["documents"][0]
     record["reviewed_on"] = expired_on - 30
     record["next_review"] = expired_on
+  end
+end
+suite.accepts("expired source review only warns", "WARNING: source-register.yaml:", &expire_source_review)
+suite.accepts("expired source review is named", "source review expired on #{expired_on}", &expire_source_review)
+suite.rejects("expired source review blocks a release", "source review expired on #{expired_on}", argv: ["--release"], &expire_source_review)
+
+suite.accepts("expired document review only warns", "WARNING: #{'foundations'}") do |root|
+  TestSupport.edit_front_matter(sample_document(root)) do |metadata|
+    metadata["review_by"] = expired_on
+    metadata["stale_after"] = expired_on + 0
+  end
+end
+
+suite.rejects("expired document review blocks a release", "document review expired on #{expired_on}", argv: ["--release"]) do |root|
+  TestSupport.edit_front_matter(sample_document(root)) do |metadata|
+    metadata["review_by"] = expired_on
+    metadata["stale_after"] = expired_on + 0
+  end
+end
+
+suite.rejects("expired integration review blocks a release", "official-source review expired on #{expired_on}", argv: ["--release"]) do |root|
+  TestSupport.edit_yaml(File.join(root, "integrations", "stripe", "sources.yaml")) do |document|
+    document["reviewed_on"] = expired_on - 30
+    document["freshness"]["next_review"] = expired_on
+  end
+end
+
+suite.rejects("invalid review_by date", "review_by must be an ISO 8601 date") do |root|
+  File.write(File.join(root, "orphan.md"), "---\ntype: Guide\ndescription: A dated guide.\nreview_by: soon\ngenerated: { by: process:test, at: \"2026-01-01T00:00:00Z\" }\n---\n\n# Orphan\n")
+end
+
+suite.rejects("review_by and stale_after disagree", "stale_after must match review_by") do |root|
+  TestSupport.edit_front_matter(sample_document(root)) do |metadata|
+    metadata["review_by"] = Date.today + 30
+    metadata["stale_after"] = Date.today + 31
   end
 end
 
@@ -570,6 +606,10 @@ end
 
 # -- release gate ------------------------------------------------------------
 
-suite.accepts("release gate accepts a ready catalog", argv: ["--release"])
+# A clean release on the real catalog depends on the date, so
+# test_standards_lib.rb covers it with an injected date.
+suite.rejects("release gate requires a ready catalog", "release_status must be ready", argv: ["--release"]) do |root|
+  TestSupport.edit_yaml(catalog(root)) { |document| document["release_status"] = "in-progress" }
+end
 
 exit([suite, rule_changes].map(&:run).all? ? Standards::EXIT_SUCCESS : Standards::EXIT_INVALID)
