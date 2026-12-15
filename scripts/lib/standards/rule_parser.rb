@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "markdown"
+
 module Standards
   # Parses the two governed Markdown structures that carry requirements: rule
   # blocks in foundations and standards, and conditional routes in profiles.
@@ -9,7 +11,7 @@ module Standards
   # messages and a router can work from a document that was already validated.
   module RuleParser
     LABELS = ["Level", "Applies when", "Why", "Verify", "Exceptions"].freeze
-    RULE_HEADING_PATTERN = /^### ((?:[A-Z][A-Z0-9]*-)+\d{3})\s+—\s+(.+)$/
+    RULE_HEADING_PATTERN = /^### ((?:[A-Z][A-Z0-9]*-)+\d{3})\s+—\s+(.+?)[ \t]*$/
     # A backticked document or rule ID.
     REFERENCE_PATTERN = /`([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)`/
     ARROW = "→"
@@ -28,12 +30,15 @@ module Standards
       end
     end
 
-    # Every governed rule in +content+, in document order.
+    # Every governed rule in +content+, in document order. Headings inside
+    # fenced code or HTML comments are not rules, because they do not render
+    # as headings. A rule ends at the next rule or the next section.
     def self.rules(content)
-      headings = content.to_enum(:scan, RULE_HEADING_PATTERN).map { Regexp.last_match }
+      structure = Markdown.mask_hidden(content)
+      headings = structure.to_enum(:scan, RULE_HEADING_PATTERN).map { Regexp.last_match }
       headings.each_with_index.map do |heading, index|
         start = heading.end(0)
-        finish = [headings[index + 1]&.begin(0), content.index(/^## /, start), content.length].compact.min
+        finish = [headings[index + 1]&.begin(0), structure.index(/^## /, start), content.length].compact.min
         block = content[start...finish]
         Rule.new(
           id: heading[1],

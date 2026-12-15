@@ -479,6 +479,49 @@ end
 
 # -- pinned Ruby version -----------------------------------------------------
 
+# -- one rule parser ---------------------------------------------------------
+
+# The validator, the router and the rule-change check all read rules through
+# RuleParser. A heading inside fenced code or a comment is not a rule, and a
+# rule ends at the next level-two section.
+require_relative "lib/standards/rule_changes"
+require_relative "lib/standards/rule_parser"
+
+rule_sample = <<~MARKDOWN
+  ## Rules
+
+  ### SAMPLE-RULES-001 — Real rule  
+
+  **Level:** required
+
+  ```md
+  ### SAMPLE-RULES-002 — Example inside a fence
+  ```
+
+  <!--
+  ### SAMPLE-RULES-003 — Commented out
+  -->
+
+  ## Examples
+
+  Not part of the rule.
+MARKDOWN
+parsed_rules = Standards::RuleParser.rules(rule_sample)
+
+checks += 1
+expect(failures, "fenced and commented rule headings are not rules", parsed_rules.map(&:id), ["SAMPLE-RULES-001"])
+
+checks += 1
+expect(failures, "rule titles drop trailing whitespace", parsed_rules.first&.title, "Real rule")
+
+checks += 1
+expect(failures, "a rule ends at the next section", parsed_rules.first&.block.to_s.include?("Not part of the rule"), false)
+
+checks += 1
+expect(failures, "validator and rule-change check share the parser's heading pattern",
+       [Standards::CatalogValidator::RULE_HEADING_PATTERN, Standards::RuleChanges::RULE_HEADING].uniq,
+       [Standards::RuleParser::RULE_HEADING_PATTERN])
+
 # Two files name the interpreter: .ruby-version for rbenv, chruby, and anything
 # else following the Ruby convention, and .tool-versions for mise, which is what
 # CI installs from. They must not drift apart, and both must satisfy the floor
