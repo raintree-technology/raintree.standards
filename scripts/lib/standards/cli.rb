@@ -42,6 +42,15 @@ module Standards
       options
     end
 
+    # Prints something a reader should see that does not fail the run. GitHub
+    # Actions also shows it on the run summary. Its message is escaped because
+    # it can contain text from a pull request.
+    def self.warning(message, io: $stderr)
+      return io.puts("WARNING: #{message}") unless ENV["GITHUB_ACTIONS"] == "true"
+
+      io.puts("::warning::#{message.gsub('%', '%25').gsub("\r", '%0D').gsub("\n", '%0A')}")
+    end
+
     def self.usage_error(parser, message)
       warn "#{File.basename($PROGRAM_NAME)}: #{message}"
       warn parser.help

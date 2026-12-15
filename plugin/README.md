@@ -8,6 +8,11 @@ Run `ruby scripts/route_profile.rb --list --format json` from the repository
 root to list profiles. Resolve one route with
 `ruby scripts/route_profile.rb --profile PROFILE-ID --format json`.
 
+A route's `conditionalRoutes` lists standards that apply only when a stated
+condition holds. To compare every route with an earlier commit, run
+`ruby scripts/route_profile.rb --route-diff BASE --format json`, where `BASE` is a
+git ref.
+
 Routes preserve maturity, governance status, review dates, exceptions, and
 unverified evidence. They do not certify conformance.
 

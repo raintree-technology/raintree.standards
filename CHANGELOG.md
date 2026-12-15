@@ -12,6 +12,36 @@ This file records material changes to governed requirements, profiles, schemas, 
 
 ## Unreleased
 
+- Reviewed and renewed eight overdue task profiles on December 14, 2026. Seven
+  gained conditional routes, including `ENGINEERING-TOOL-TELEMETRY`, and
+  corrected or added completion evidence. Redis secret work now routes to
+  `PROFILE-SECRETS-MANAGEMENT`, and secrets recovery evidence cites
+  `OPERATIONS-RELIABILITY-006`. See `governance/agent-review-2026-12-14.md`.
+  Human review remains pending.
+
+- The catalog validator now rejects empty rule labels, governed documents
+  missing from `catalog.yaml`, and broken heading anchors in internal links.
+  Rule headings inside fenced code or comments no longer count as rules.
+
+- Added `scripts/check_rule_changes.rb --base REF`, run on every pull request.
+  A removed rule, a weaker level, a retitled rule, an unusual lifecycle move, or
+  a new `verified` event needs an `Unreleased` entry here naming the ID. Reusing
+  a retired rule ID always fails.
+
+- Review expiry no longer fails ordinary validation. Passed deadlines print as
+  warnings, still block `validate_catalog.rb --release`, and fail the weekly
+  `scripts/check_freshness.rb` run, which also lists reviews due within 21 days.
+  Document `review_by` dates are now checked.
+
+- `route_profile.rb --profile` now emits `conditionalRoutes` with each condition,
+  its resolution text, a gap flag, and every named ID's path, type, and status.
+  Added `route_profile.rb --route-diff BASE`. The `standards-navigator` skill
+  now runs from this repository and evaluates conditional routes. Removed the
+  unused `plugin/fixtures/activation.json`.
+
+- CI checks the exact commit of every third-party action against the
+  repository allowlist, and `main` requires a passing `validate` run.
+
 - Replaced the retired OpenAI Agent Builder safety citation in `FND-TRUST`
   and `SECURITY-APPLICATION` with the current guardrails and human review
   guide. Rule text is unchanged.

@@ -8,6 +8,7 @@ require_relative "findings"
 require_relative "input_limits"
 require_relative "json_schema"
 require_relative "paths"
+require_relative "review_dates"
 require_relative "yaml_source"
 
 module Standards
@@ -67,10 +68,9 @@ module Standards
 
     attr_reader :findings
 
-    def initialize(root, today: Date.today)
+    def initialize(root)
       @root = File.expand_path(root)
       @bundle = File.join(@root, "integrations", INTEGRATION)
-      @today = today
       @findings = Findings.new
       @documents = {}
       @rows = {}
@@ -424,6 +424,7 @@ module Standards
       end
     end
 
+    # IntegrationValidator records the deadline itself, as for every bundle.
     def check_freshness
       freshness = @documents.fetch(:sources)["freshness"]
       unless freshness.is_a?(Hash) &&
@@ -441,9 +442,6 @@ module Standards
           .add_unless(next_review > reviewed_on, "sources.yaml: freshness next_review must be after reviewed_on")
           .add_unless(next_review <= reviewed_on + freshness["cadence_days"], "sources.yaml: freshness next_review exceeds cadence_days")
       end
-      return unless @today > next_review
-
-      @findings.add("sources.yaml: official-source review expired on #{next_review}")
     end
 
     def check_change_watch
@@ -505,12 +503,13 @@ module Standards
     VOLATILITIES = %w[low medium high].freeze
     SKILL_AVAILABILITIES = %w[when_available not_available].freeze
 
-    attr_reader :findings
+    attr_reader :findings, :reviews
 
     def initialize(root, today: Date.today)
       @root = File.expand_path(root)
       @today = today
       @findings = Findings.new
+      @reviews = ReviewDates.new
       @manifests = {}
       @summaries = []
       @provider_capabilities = {}
@@ -522,6 +521,10 @@ module Standards
     end
 
     def valid? = @findings.empty?
+
+    # Passed review deadlines. They never fail this validator.
+    def warnings = @reviews.expired(@today)
+
     def summary_lines = ["Integration bundle valid: #{@summaries.join('; ')}"]
 
     def artifacts_present?
@@ -545,7 +548,7 @@ module Standards
         validate_bundle(entry)
         next unless entry[:integration] == GoogleSearchConsoleValidator::INTEGRATION
 
-        deep = GoogleSearchConsoleValidator.new(@root, today: @today)
+        deep = GoogleSearchConsoleValidator.new(@root)
         if deep.artifacts_present?
           deep.run
           deep.findings.each { |message| @findings.add("google-search-console: #{message}") }
@@ -723,7 +726,7 @@ module Standards
       return unless valid
       reviewed = document["reviewed_on"]
       @findings.add("#{entry[:integration]}/sources.yaml: next_review must be after reviewed_on") unless reviewed.is_a?(Date) && freshness["next_review"] > reviewed
-      @findings.add("#{entry[:integration]}/sources.yaml: official-source review expired on #{freshness['next_review']}") if @today > freshness["next_review"]
+      @reviews.add("integrations/#{entry[:integration]}/sources.yaml: official-source review", freshness["next_review"])
     end
 
     def check_provider_capabilities(entry, docs, sources)

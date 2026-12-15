@@ -10,6 +10,8 @@
 
 require "date"
 require "fileutils"
+require "open3"
+require "rbconfig"
 require "stringio"
 require "tmpdir"
 
@@ -354,6 +356,31 @@ rescue Standards::JsonSchema::UnsupportedKeyword
 end
 expect(failures, "a remote $ref raises rather than being skipped", raised, true)
 
+# -- Markdown anchors --------------------------------------------------------
+
+# Expected values follow GitHub's rendering.
+{
+  "Requirement levels" => "requirement-levels",
+  "API-ONE-001 — Keep it" => "api-one-001--keep-it",
+  "Suggested `design.md` structure" => "suggested-designmd-structure",
+  "What's new? (v1.2)" => "whats-new-v12",
+  "Use [the *guide*](guide.md)" => "use-the-guide",
+  "Keep snake_case and _drop this_" => "keep-snake_case-and-drop-this",
+  "Café & bar" => "café--bar"
+}.each do |heading, anchor|
+  checks += 1
+  expect(failures, "slug of #{heading.inspect}", Standards::Markdown.slug(heading), anchor)
+end
+
+checks += 1
+expect(failures, "repeated headings are numbered and never collide",
+       Standards::Markdown.anchors("# A\n## A\n## A 1\n## A\n"), %w[a a-1 a-1-1 a-2])
+
+checks += 1
+expect(failures, "only rendered headings and explicit anchors count",
+       Standards::Markdown.anchors("---\ntitle: x\n---\n\n# Real #\n\n```sh\n# no\n```\n<!--\n## no\n-->\nSetext\n---\n<a id=\"kept\"></a>\n"),
+       %w[real setext kept])
+
 # -- CatalogValidator on a synthetic root ------------------------------------
 
 # An empty root must not report success. Before the glob fix, a root the globs
@@ -366,27 +393,134 @@ Dir.mktmpdir("standards-empty-") do |root|
          validator.findings.to_a.include?("Missing catalog.yaml"), true)
 end
 
-# The release gate must depend on the injected date, not on the wall clock, so
-# the expiry rule stays testable.
+# -- warnings ----------------------------------------------------------------
+
+# Validator tests run both locally and under GitHub Actions, so the format of a
+# warning is covered here once, for both environments.
+[[nil, "WARNING: a\nb%\n"], ["true", "::warning::a%0Ab%25\n"]].each do |actions, printed|
+  checks += 1
+  previous = ENV["GITHUB_ACTIONS"]
+  ENV["GITHUB_ACTIONS"] = actions
+  buffer = StringIO.new
+  Standards::CLI.warning("a\nb%", io: buffer)
+  ENV["GITHUB_ACTIONS"] = previous
+  expect(failures, "warning format with GITHUB_ACTIONS=#{actions.inspect}", buffer.string, printed)
+end
+
+# -- review dates ------------------------------------------------------------
+
+# Expiry depends on the injected date, not the wall clock. Fixture dates are set
+# here so the cases do not change meaning when the real reviews are renewed.
+FRESHNESS_SCRIPT = File.join(REPOSITORY_ROOT, "scripts", "check_freshness.rb")
+
+def freshness(root, *argv)
+  stdout, stderr, status = Open3.capture3({ "FRESHNESS_ROOT" => root }, RbConfig.ruby, FRESHNESS_SCRIPT, *argv)
+  ["#{stdout}\n#{stderr}", status.exitstatus]
+end
+
 Dir.mktmpdir("standards-today-") do |root|
   Standards::TestSupport.copy_repository(root)
+  record = nil
   Standards::TestSupport.edit_yaml(File.join(root, "source-register.yaml")) do |document|
-    document["documents"][0]["reviewed_on"] = Date.new(2026, 1, 1)
-    document["documents"][0]["next_review"] = Date.new(2026, 6, 1)
+    record = document["documents"][0]
+    record["reviewed_on"] = Date.new(2026, 12, 1)
+    record["next_review"] = Date.new(2027, 1, 3)
   end
+  catalog = YAML.safe_load(File.read(File.join(root, "catalog.yaml")), permitted_classes: [Date], aliases: false)
+  late, due = catalog.fetch("foundations").first(2).map { |entry| entry.fetch("path") }
+  { late => Date.new(2027, 2, 16), due => Date.new(2027, 2, 17) }.each do |path, date|
+    Standards::TestSupport.edit_front_matter(File.join(root, path)) do |metadata|
+      metadata["review_by"] = date
+      metadata["stale_after"] = date + 0 # a distinct object, or YAML writes an alias
+    end
+  end
+  source_label = "source-register.yaml: #{record['id']} source review"
 
   checks += 1
-  before = Standards::CatalogValidator.new(root, today: Date.new(2026, 5, 1)).run
-  expired_before = before.findings.to_a.grep(/source review expired/)
-  expect(failures, "a review in the future is not expired", expired_before, [])
+  early = Standards::CatalogValidator.new(root, release: true, today: Date.new(2026, 1, 1)).run
+  expect(failures, "a ready catalog with no passed review passes the release gate", early.release_blockers.to_a, [])
 
   checks += 1
-  after = Standards::CatalogValidator.new(root, today: Date.new(2026, 7, 1)).run
-  expired_after = after.findings.to_a.grep(/source review expired/)
-  expect(failures, "a review in the past is expired", expired_after.length, 1)
+  late_run = Standards::CatalogValidator.new(root, release: true, today: Date.new(2027, 1, 4)).run
+  expect(failures, "an expired review stays valid for ordinary use", late_run.findings.to_a, [])
+  expect(failures, "an expired review blocks a release",
+         late_run.release_blockers.to_a.include?("#{source_label} expired on 2027-01-03"), true)
+
+  checks += 1
+  expect(failures, "a review is current on its due date",
+         Standards::CatalogValidator.new(root, today: Date.new(2027, 1, 3)).run.warnings.grep(/#{Regexp.escape(source_label)}/), [])
+
+  checks += 1
+  output, code = freshness(root, "--today", "2027-01-04")
+  expect(failures, "freshness on 2027-01-04 fails", code, 1)
+  expect(failures, "freshness on 2027-01-04 lists the passed source review", output.include?("#{source_label} expired on 2027-01-03"), true)
+  expect(failures, "freshness on 2027-01-04 does not list a review six weeks away", output.include?(late), false)
+
+  checks += 1
+  output, code = freshness(root, "--today", "2027-02-17")
+  expect(failures, "freshness on 2027-02-17 fails", code, 1)
+  expect(failures, "freshness on 2027-02-17 lists the passed document review", output.include?("#{late}: document review expired on 2027-02-16"), true)
+  expect(failures, "freshness on 2027-02-17 lists a review due that day", output.include?("#{due}: document review is due on 2027-02-17"), true)
+
+  checks += 1
+  output, code = freshness(root, "--today", "2026-01-01")
+  expect(failures, "freshness with nothing passed exits 0", [code, output.include?(" 0 expired")], [0, true])
+
+  checks += 1
+  _output, code = freshness(root, "--today", "2027-02-30")
+  expect(failures, "an impossible simulated date is a usage error", code, 2)
+
+  checks += 1
+  Standards::TestSupport.edit_front_matter(File.join(root, due)) { |metadata| metadata["stale_after"] = "soon" }
+  output, code = freshness(root, "--today", "2026-01-01")
+  expect(failures, "an invalid review date fails freshness instead of disappearing",
+         [code, output.include?("stale_after must be an ISO 8601 date")], [1, true])
 end
 
 # -- pinned Ruby version -----------------------------------------------------
+
+# -- one rule parser ---------------------------------------------------------
+
+# The validator, the router and the rule-change check all read rules through
+# RuleParser. A heading inside fenced code or a comment is not a rule, and a
+# rule ends at the next level-two section.
+require_relative "lib/standards/rule_changes"
+require_relative "lib/standards/rule_parser"
+
+rule_sample = <<~MARKDOWN
+  ## Rules
+
+  ### SAMPLE-RULES-001 — Real rule  
+
+  **Level:** required
+
+  ```md
+  ### SAMPLE-RULES-002 — Example inside a fence
+  ```
+
+  <!--
+  ### SAMPLE-RULES-003 — Commented out
+  -->
+
+  ## Examples
+
+  Not part of the rule.
+MARKDOWN
+parsed_rules = Standards::RuleParser.rules(rule_sample)
+
+checks += 1
+expect(failures, "fenced and commented rule headings are not rules", parsed_rules.map(&:id), ["SAMPLE-RULES-001"])
+
+checks += 1
+expect(failures, "rule titles drop trailing whitespace", parsed_rules.first&.title, "Real rule")
+
+checks += 1
+expect(failures, "a rule ends at the next section", parsed_rules.first&.block.to_s.include?("Not part of the rule"), false)
+
+checks += 1
+expect(failures, "validator and rule-change check share the parser's heading pattern",
+       [Standards::CatalogValidator::RULE_HEADING_PATTERN, Standards::RuleChanges::RULE_HEADING].uniq,
+       [Standards::RuleParser::RULE_HEADING_PATTERN])
 
 # Two files name the interpreter: .ruby-version for rbenv, chruby, and anything
 # else following the Ruby convention, and .tool-versions for mise, which is what
