@@ -3,7 +3,7 @@ type: Playbook
 title: Contributing standards
 description: Acceptance, writing, and review requirements for maintaining the standards library.
 tags: [governance, contribution, review]
-generated: { by: codex/gpt-5, at: "2026-09-01T21:00:00Z" }
+generated: { by: claude-code/claude-opus-5-5, at: "2026-12-14T00:00:00Z" }
 ---
 
 # Contributing standards
@@ -43,6 +43,8 @@ A new or materially changed standard must:
 
 Review changes for technical correctness, operational feasibility, unintended incentives, and conflicts with existing rules. High-impact security, legal, privacy, financial, or regulatory standards require a qualified human owner.
 
-The author and verifier must be different actors. An agent may prepare review evidence and proposed findings but may not record a human verification event or qualified approval. Run every check listed in `CONTRIBUTING.md` for each change: the catalog, integration, and testing-reference validators; their behaviour suites; the shared library tests; and the schema drift check. Before a versioned release, also run `ruby scripts/validate_catalog.rb --release`; this confirms that the catalog is marked ready and has a public release entry point.
+The author and verifier must be different actors. An agent may prepare review evidence and proposed findings but may not record a human verification event or qualified approval. Run every check listed in `CONTRIBUTING.md` for each change: the catalog, integration, and testing-reference validators; their behaviour suites; the shared library tests; and the schema drift check. Before a versioned release, also run `ruby scripts/validate_catalog.rb --release`; this confirms that the catalog is marked ready, has a public release entry point, and has no passed review deadline.
+
+Before opening a pull request that changes a governed rule, run `ruby scripts/check_rule_changes.rb --base main`. Add an entry under `## Unreleased` in `CHANGELOG.md` naming each ID it flags. Run `ruby scripts/check_freshness.rb` (optionally with `--today YYYY-MM-DD`) to see which reviews have passed or are due within 21 days.
 
 `schema/standard.schema.json` and `schema/integration-capability.schema.json` are applied to real documents by the validators, not merely parsed. `scripts/test_schema_drift.rb` fails when a schema and its handwritten validator stop agreeing, so update both together.

@@ -2,12 +2,16 @@
 
 require "date"
 require "time"
+require "uri"
 
 require_relative "document"
 require_relative "findings"
 require_relative "input_limits"
+require_relative "integration_validator"
 require_relative "json_schema"
+require_relative "markdown"
 require_relative "paths"
+require_relative "review_dates"
 require_relative "yaml_source"
 
 module Standards
@@ -42,6 +46,11 @@ module Standards
     RULE_LABELS = ["Level", "Applies when", "Why", "Verify", "Exceptions"].freeze
     STANDARD_HEADINGS = %w[Guidance Examples Sources].freeze
     PROFILE_HEADINGS = ["Required standards", "Conditional standards", "Completion evidence"].freeze
+    # A label counts as filled only when something readable follows it, so a bare
+    # list marker or an HTML comment does not.
+    RULE_LABEL_PATTERN = /\*\*(#{RULE_LABELS.map { |label| Regexp.escape(label) }.join('|')}):\*\*/
+    # Placeholders and installed skills are not governed documents.
+    UNGOVERNED_PREFIXES = %w[templates/ plugin/ skills/].freeze
     RESERVED_BASENAMES = %w[README.md index.md log.md].freeze
     DOCUMENT_ID_PATTERN = /\A[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\z/
     RULE_HEADING_PATTERN = /^### ((?:[A-Z][A-Z0-9]*-)+\d{3})\s+—\s+.+$/
@@ -49,7 +58,7 @@ module Standards
     # OKF actor convention: `human:name`, `process:name`, or `vendor/model`.
     ACTOR_PATTERN = %r{\A(?:human:[^\s]+|process:[^\s]+|[^\s:/]+/[^\s/]+)\z}
 
-    attr_reader :findings, :release_blockers, :markdown_count, :document_count, :rule_count
+    attr_reader :findings, :release_blockers, :reviews, :markdown_count, :document_count, :rule_count
 
     def initialize(root, release: false, today: Date.today)
       @root = File.expand_path(root)
@@ -57,9 +66,11 @@ module Standards
       @today = today
       @findings = Findings.new
       @release_blockers = Findings.new
+      @reviews = ReviewDates.new
       @documents = {}
       @ids = {}
       @rule_ids = {}
+      @anchors = {}
       @markdown_count = 0
       @document_count = 0
       @rule_count = 0
@@ -71,6 +82,11 @@ module Standards
 
     def valid?
       @findings.empty? && (!release? || @release_blockers.empty?)
+    end
+
+    # Passed review deadlines. They block only a release.
+    def warnings
+      @reviews.expired(@today)
     end
 
     def summary_lines
@@ -102,6 +118,7 @@ module Standards
       check_markdown_bundle
       check_directory_indexes
       check_root_index
+      check_release_freshness if release?
       self
     end
 
@@ -165,6 +182,14 @@ module Standards
       counts.each do |relative, count|
         @findings.add("catalog.yaml: duplicate path #{relative}") if count > 1
       end
+    end
+
+    # A release must not ship material whose review has lapsed. Integration
+    # source sets are included because a release publishes them too.
+    def check_release_freshness
+      integrations = IntegrationValidator.new(@root, today: @today).run
+      integrations.findings.each { |message| @release_blockers.add(message) }
+      (warnings + integrations.warnings).each { |message| @release_blockers.add(message) }
     end
 
     # -- governed documents --------------------------------------------------
@@ -381,6 +406,7 @@ module Standards
 
       content = document.content
       headings = content.to_enum(:scan, RULE_HEADING_PATTERN).map { Regexp.last_match }
+      structure = Markdown.mask_fences(content)
       @findings.add("#{relative}: no governed rules") if headings.empty?
 
       headings.each_with_index do |heading, index|
@@ -394,19 +420,30 @@ module Standards
           @findings.add("#{relative}: rule #{rule_id} does not match document ID #{metadata['id']}")
         end
 
+        # A rule ends at the next rule or the next section, whichever is first.
+        # Otherwise a section between two rules would count as rule content.
         block_start = heading.end(0)
-        block_end = if index + 1 < headings.length
-                      headings[index + 1].begin(0)
-                    else
-                      content.index(/^## /, block_start) || content.length
-                    end
+        block_end = [headings[index + 1]&.begin(0), structure.index(/^## /, block_start), content.length].compact.min
         block = content[block_start...block_end]
 
-        RULE_LABELS.each do |label|
-          @findings.add_unless(block.match?(/\*\*#{Regexp.escape(label)}:\*\*/), "#{relative}: #{rule_id} missing #{label}")
-        end
+        check_rule_labels(block, relative, rule_id)
         level = block[/\*\*Level:\*\*\s*([^\n]+)/, 1]&.rstrip
         @findings.add_unless(RULE_LEVELS.include?(level), "#{relative}: #{rule_id} has invalid level #{level}")
+      end
+    end
+
+    def check_rule_labels(block, relative, rule_id)
+      labels = block.to_enum(:scan, RULE_LABEL_PATTERN).map { Regexp.last_match }
+      RULE_LABELS.each do |label|
+        position = labels.index { |match| match[1] == label }
+        if position.nil?
+          @findings.add("#{relative}: #{rule_id} missing #{label}")
+          next
+        end
+
+        value = block[labels[position].end(0)...(labels[position + 1]&.begin(0) || block.length)]
+        visible = value.gsub(/<!--.*?-->/m, "")
+        @findings.add_unless(visible.match?(/[[:alnum:]]/), "#{relative}: #{rule_id} has empty #{label}")
       end
     end
 
@@ -519,9 +556,7 @@ module Standards
       reviewed_on = as_date(record["reviewed_on"])
       next_review = as_date(record["next_review"])
       @findings.add_unless(next_review > reviewed_on, "source-register.yaml: #{id} next_review must be after reviewed_on")
-      return unless @today > next_review
-
-      @findings.add("source-register.yaml: #{id} source review expired on #{record['next_review']}")
+      @reviews.add("source-register.yaml: #{id} source review", next_review)
     end
 
     # -- bundle-wide Markdown ------------------------------------------------
@@ -580,9 +615,14 @@ module Standards
         @findings.add("#{relative}: invalid OKF lifecycle status #{metadata['status']}")
       end
 
-      if metadata.key?("stale_after") && !iso_date?(metadata["stale_after"])
-        @findings.add("#{relative}: stale_after must be an ISO 8601 date")
+      deadlines = %w[review_by stale_after].filter_map do |field|
+        next unless metadata.key?(field)
+        next as_date(metadata[field]) if iso_date?(metadata[field])
+
+        @findings.add("#{relative}: #{field} must be an ISO 8601 date")
+        nil
       end
+      @reviews.add("#{relative}: document review", deadlines.min) unless deadlines.empty?
 
       generated = metadata["generated"]
       unless generated.is_a?(Hash)
@@ -601,6 +641,21 @@ module Standards
 
       check_verification(relative, metadata, generated_by)
       check_source_ids(relative, metadata)
+      check_catalogued(relative, metadata)
+    end
+
+    # A document that declares a governed ID and type but has no catalog entry
+    # would otherwise skip every governed check while looking authoritative.
+    def check_catalogued(relative, metadata)
+      type = metadata["type"].to_s.downcase
+      return if metadata["id"].to_s.empty? || !DOCUMENT_TYPES.include?(type)
+      return if relative.start_with?(*UNGOVERNED_PREFIXES)
+
+      # A decision has no catalog section of its own, so any entry will do.
+      catalogued = SECTION_TYPES.value?(type) ? @entries : @entries + @sections.fetch("governance")
+      return if catalogued.any? { |entry| entry["path"] == relative }
+
+      @findings.add("#{relative}: governed #{type} #{metadata['id']} is missing from catalog.yaml")
     end
 
     def check_verification(relative, metadata, generated_by)
@@ -639,10 +694,15 @@ module Standards
 
     def check_links(content, relative)
       content.scan(/\[[^\]]+\]\(([^)]+)\)/).flatten.each do |raw|
-        target = raw.strip.sub(/\A</, "").sub(/>\z/, "").split(/[?#]/, 2).first.to_s
-        next if target.empty? || target.start_with?("#") || target.match?(%r{\A[a-z][a-z0-9+.-]*:}i)
+        location, fragment = raw.strip.sub(/\A</, "").sub(/>\z/, "").split("#", 2)
+        target = location.to_s.split("?", 2).first.to_s
+        next if target.match?(%r{\A[a-z][a-z0-9+.-]*:}i)
 
-        resolved = if target.start_with?("/")
+        resolved = if target.empty?
+                     next if fragment.to_s.empty?
+
+                     File.join(@root, relative)
+                   elsif target.start_with?("/")
                      Paths.resolve(@root, target.delete_prefix("/"))
                    else
                      Paths.resolve(@root, File.join(File.dirname(relative), target))
@@ -654,7 +714,19 @@ module Standards
         end
 
         resolved = File.join(resolved, "index.md") if target.end_with?("/")
-        @findings.add_unless(File.file?(resolved), "Broken Markdown link in #{relative}: #{raw}")
+        unless File.file?(resolved)
+          @findings.add("Broken Markdown link in #{relative}: #{raw}")
+          next
+        end
+        next if fragment.to_s.empty? || File.extname(resolved) != ".md"
+
+        anchors = @anchors[resolved] ||= Markdown.anchors(File.read(resolved))
+        @findings.add_unless(
+          anchors.include?(URI.decode_www_form_component(fragment.gsub("+", "%2B"))),
+          "Broken Markdown anchor in #{relative}: #{raw}"
+        )
+      rescue ArgumentError
+        @findings.add("Broken Markdown anchor in #{relative}: #{raw}")
       end
     end
 

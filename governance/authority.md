@@ -3,7 +3,7 @@ type: Governance
 title: Authority and requirement levels
 description: Defines requirement strength, precedence, conflict handling, and freshness semantics.
 tags: [governance, authority, requirements]
-generated: { by: codex/gpt-5, at: "2026-09-01T21:00:00Z" }
+generated: { by: claude-code/claude-opus-5-5, at: "2026-12-14T00:00:00Z" }
 ---
 
 # Authority and requirement levels
@@ -52,8 +52,16 @@ Use the precedence in `AGENTS.md`. When two repository rules at the same level c
 
 The `last_reviewed` date means the content was intentionally assessed on that date; it does not guarantee that a volatile external fact remains current. Revalidate claims involving laws, platform behavior, vendor limits, browser support, search engines, or active threats before relying on them.
 
+A passed review deadline (`next_review` in `source-register.yaml` or an integration's `sources.yaml`, or a document's `review_by` and `stale_after`) does not make the library malformed. Ordinary validation prints it as a warning and passes. `ruby scripts/validate_catalog.rb --release` fails on it, and `ruby scripts/check_freshness.rb` lists every passed deadline and those due within 21 days. A review is current through its due date. A missing, invalid, or inconsistent date is always a validation error.
+
 ## Verification and document maturity
 
 `generated` identifies who created or materially changed an artifact. It is not approval. `verified` records an independent reviewer who checked the exact artifact and its material evidence. High-impact security, legal, privacy, financial, accessibility, or regulatory content requires a qualified human reviewer before it is treated as approved for that domain.
 
-The library version identifies the public contract for its structure and stable IDs. It does not certify every document. Draft status, review metadata, and unresolved evidence remain visible after a library release. The `--release` check confirms that the catalog is marked ready and the README is a release entry point.
+The library version identifies the public contract for its structure and stable IDs. It does not certify every document. Draft status, review metadata, and unresolved evidence remain visible after a library release. The `--release` check confirms that the catalog is marked ready, the README is a release entry point, and no review deadline has passed.
+
+## Changes to governed IDs
+
+`ruby scripts/check_rule_changes.rb --base REF` compares the working tree with its merge base. A pull request fails when it removes a rule or governed document, lowers or redirects a rule level, retitles a rule, restores a removed ID, moves `governance_status` other than one step forward (`draft`, `active`, `deprecated`, `retired`), or adds or changes a `verified` event, unless it adds or edits an entry under `## Unreleased` in `CHANGELOG.md` that names each affected ID (or the path of a document without one). Explained changes are still printed for review. Reusing a retired rule ID for a different rule always fails.
+
+The check reads text. It cannot prove who recorded a `verified` event, whether a changelog entry is accurate, or whether reworded rule text under an unchanged title and level keeps its meaning. A person must review those.

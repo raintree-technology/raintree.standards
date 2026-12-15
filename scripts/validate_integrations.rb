@@ -25,6 +25,7 @@ unless validator.artifacts_present?
 end
 
 validator.run
+validator.warnings.each { |message| Standards::CLI.warning(message) }
 
 if validator.valid?
   puts validator.summary_lines
