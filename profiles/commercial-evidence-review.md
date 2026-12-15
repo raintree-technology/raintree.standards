@@ -7,13 +7,13 @@ status: draft
 governance_status: draft
 release_target: post-v1
 owners: [standards, research, sales]
-last_reviewed: 2026-08-13
-review_by: 2026-11-13
-stale_after: 2026-11-13
+last_reviewed: 2026-12-14
+review_by: 2027-03-14
+stale_after: 2027-03-14
 applies_to: [commercial-evidence-review, project-evidence-review, supplier-evidence-review, diligence-sample]
 tags: [profile, research, evidence, sales]
 depends_on: [FND-EVIDENCE, FND-TRUST, WRITING-FUNCTIONAL, AGENT-VERIFICATION]
-generated: { by: codex/gpt-5, at: "2026-08-14T03:10:36Z" }
+generated: { by: claude/opus-5.5, at: "2026-12-14T16:00:00-08:00" }
 ---
 
 # Commercial evidence review profile
@@ -46,6 +46,8 @@ This section explains why each dependency applies and must match that list.
 - Authorized client records or personal data → `PRIVACY-DATA`; activate
   `SECURITY-APPLICATION` when access, storage, transfer, or deletion creates a
   security boundary
+- Confidential client or company material processed with an AI app, agent, or
+  model API → `ENGINEERING-TOOL-TELEMETRY`
 - Legal, regulatory, compliance, reserve, assay, provenance, investment, or
   performance conclusion → no professional-assurance standard exists in this
   library; narrow the review or obtain a qualified reviewer and record the
@@ -71,6 +73,9 @@ This section explains why each dependency applies and must match that list.
   source limits, verification state, and the responsible human reviewer.
 - `WRITING-FUNCTIONAL-002` — Every material conclusion maps to evidence or an
   explicit unknown; announced targets are not presented as achieved results.
+- When the memo governs a high-impact decision, `WRITING-FUNCTIONAL-013` —
+  Representative readers or an approved comprehension method show that the
+  conclusion and its limits are understood.
 - `WRITING-FUNCTIONAL-007` — The memo, claim register, source register, and open
   questions link to one another with descriptive link text.
 - `WRITING-FUNCTIONAL-010` and `AGENT-VERIFICATION-002` — The final memo and
