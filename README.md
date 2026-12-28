@@ -138,11 +138,8 @@ exceptions. Each sibling project can be used independently.
 | [HIG Doctor](https://github.com/raintree-technology/hig-doctor) | Audits interface source and provides HIG guidance. |
 | [Trellis](https://github.com/raintree-technology/trellis) | Enforces shared JavaScript and TypeScript code policy through Biome. |
 
-See the [Raintree open-source portfolio](https://raintree.technology/portfolio#open-source)
+See the [Raintree open-source portfolio](https://raintree.technology/tools)
 for current lifecycle and distribution links.
-
-Raintree also builds [BetterOff](https://betteroff.finance/github), which keeps a household's
-spending, investments, assets, debts, and net worth in one current record.
 
 ## Project policies
 
